@@ -1,0 +1,12 @@
+{% extends "base" %}
+{% block content %}
+{% if term is defined %}<a href="/journal/">← Journal</a><h1>{{ term.name }}</h1>
+{% else %}<h1>{{ section.title }}</h1>{{ section.content|safe }}{% endif %}
+{% if collection=="journal" %}<nav><a href="/tags/">Browse by topic</a><a href="/levels/">By experience</a></nav>{% endif %}
+{% include "cards" %}
+{% if pagination.pages>1 %}<nav aria-label="Pages">
+{% if pagination.previous %}<a href="{{ pagination.previous }}">← Newer</a>{% endif %}
+{{ pagination.page }} / {{ pagination.pages }}
+{% if pagination.next %}<a href="{{ pagination.next }}">Older →</a>{% endif %}
+</nav>{% endif %}
+{% endblock %}

@@ -1,0 +1,16 @@
+{% extends "base" %}
+{% block content %}
+<article>
+<a href="/{{ collection }}/">← {{ collection|title }}</a>
+<h1>{{ page.title }}</h1>
+{% if page.draft %}<strong>Draft preview</strong>{% endif %}
+{% if page.date %}<p>{{ data.authors[page.data.author].name }} · {{ page.date|date("%d %B %Y") }} · {{ page.reading_time }} min read</p>{% endif %}
+{% if page.data.cover is defined %}
+{% set image = resize_image(path=page.data.cover,width=900,format="jpeg") %}
+<img src="{{ image.url }}" width="{{ image.width }}" height="{{ image.height }}" alt="{{ page.data.alt }}">
+{% endif %}
+{% if page.toc|length>1 %}<nav aria-label="In this article">{% for heading in page.toc %}<a href="#{{ heading.id }}">{{ heading.title }}</a>{% endfor %}</nav>{% endif %}
+{{ content }}
+{% if page.terms.tags is defined %}<nav>{% for tag in page.terms.tags %}<a href="{{ tag.permalink }}">#{{ tag.name }}</a>{% endfor %}</nav>{% endif %}
+</article>
+{% endblock %}

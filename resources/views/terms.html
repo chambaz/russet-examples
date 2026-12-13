@@ -1,0 +1,5 @@
+{% extends "base" %}
+{% block content %}
+<a href="/journal/">← Journal</a><h1>{{ "Topics" if taxonomy=="tags" else "Experience" }}</h1>
+<div class="groups">{% for term in terms %}<a href="{{ term.permalink }}"><span>{{ term.name }}</span>{{ term.count }}</a>{% endfor %}</div>
+{% endblock %}

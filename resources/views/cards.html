@@ -1,0 +1,10 @@
+<div class="cards">{% for post in posts %}
+<a href="{{ post.permalink }}">
+  {% if post.data.cover is defined %}
+  {% set image=resize_image(path=post.data.cover,width=540,format="webp") %}
+  <img loading="lazy" src="{{ image.url }}" alt="{{ post.data.alt }}" width="{{ image.width }}" height="{{ image.height }}">
+  {% endif %}
+  <div class="kicker">{{ post.date|date("%d %b %Y") if post.date else "Field guide" }}</div>
+  <h3>{{ post.title }}</h3><p>{{ post.description }}</p>
+</a>
+{% endfor %}</div>

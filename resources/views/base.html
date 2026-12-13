@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  {% block meta %}{{ seo() }}{% endblock %}
+  <link rel="stylesheet" href="{{ asset_url('site.css', fingerprint=true) }}">
+  {% if collection is defined and collection=="guides" %}<link rel="stylesheet" href="/giallo-dark.css">{% endif %}
+  <script defer src="{{ asset_url('site.js', fingerprint=true) }}"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap row">
+  <a class="brand" href="/"><span aria-hidden="true">✦</span> Sidereal</a>
+  <button hidden aria-expanded="false" aria-controls="menu" id="toggle">Menu</button>
+  <nav id="menu">{% for item in data.site.nav %}<a href="{{ item.url }}">{{ item.name }}</a>{% endfor %}</nav>
+  <a class="search" href="/search/" aria-label="Search"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg></a>
+</div></header>
+<main id="main">{% block hero %}{% endblock %}<div class="wrap body">{% block content %}{% endblock %}</div></main>
+<footer><div class="wrap row"><a class="brand" href="/">Sidereal</a>
+<nav><a href="/resources/">Data &amp; credits</a><a href="/tags/">Topics</a><a href="/atom.xml">Atom</a><a href="/rss.xml">RSS</a></nav></div></footer>
+</body></html>

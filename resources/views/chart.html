@@ -1,0 +1,13 @@
+<svg class="chart" viewBox="0 0 600 600" role="img" aria-label="Horizon chart with east on the left and north above">
+  <g stroke="#abbfde" stroke-width=".8" fill="none">
+    <circle cx="300" cy="300" r="265"/><circle cx="300" cy="300" r="256"/>
+    <g opacity=".5" stroke-dasharray="3 5">
+      <circle cx="300" cy="300" r="171"/><circle cx="300" cy="300" r="85"/>
+      {% for i in range(6) %}<path transform="rotate({{ i*30 }} 300 300)" d="M300 44V556"/>{% endfor %}
+    </g>
+    {% for i in range(72) %}<path transform="rotate({{ i*5 }} 300 300)" d="M300 35v{{ 9 if i%3==0 else 4 }}"/>{% endfor %}
+  </g>
+  <g text-anchor="middle" fill="#ffce91"><text x="300" y="23">N</text><text x="300" y="590">S</text><text x="15" y="306">E</text><text x="585" y="306">W</text></g>
+  {% for p in points %}<circle cx="{{ p.x }}" cy="{{ p.y }}" r="{{ p.radius|round(1) }}" fill="{{ '#ffce91' if p.label else '#fff' }}"/>{% endfor %}
+  {% for p in points if p.label %}<text x="{{ p.x+8 }}" y="{{ p.y-6 }}" fill="white">{{ p.star.name }}</text>{% endfor %}
+</svg>

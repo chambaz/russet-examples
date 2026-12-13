@@ -1,0 +1,106 @@
+use laravel::{Application, container::Inject, prelude::*, view::View};
+use russet::RouteProvider;
+use serde::{Deserialize, Serialize};
+use std::collections::BTreeMap;
+
+#[derive(Deserialize, Serialize)]
+pub struct Star {
+    pub hip: u32,
+    pub name: String,
+    pub con: String,
+    pub ra: f64,
+    pub dec: f64,
+    pub mag: f64,
+    pub ly: Option<f64>,
+    pub spectrum: String,
+}
+
+#[derive(Deserialize, Serialize)]
+pub struct Catalog {
+    pub groups: BTreeMap<String, String>,
+    pub stars: Vec<Star>,
+    #[serde(skip)]
+    by_id: BTreeMap<u32, usize>,
+}
+
+impl Catalog {
+    pub fn load() -> Self {
+        let mut catalog: Self = serde_json::from_str(include_str!("../catalog.json"))
+            .expect("catalog.json must be a HYG subset");
+        for (index, star) in catalog.stars.iter().enumerate() {
+            assert!(catalog.groups.contains_key(&star.con));
+            assert!(catalog.by_id.insert(star.hip, index).is_none());
+        }
+        catalog
+    }
+
+    fn members(&self, code: &str) -> impl Iterator<Item = &Star> {
+        self.stars.iter().filter(move |s| s.con == code)
+    }
+}
+
+pub struct AtlasRoutes;
+
+#[async_trait::async_trait]
+impl RouteProvider for AtlasRoutes {
+    async fn paths(&self, app: &Application) -> russet::Result<Vec<String>> {
+        let sky = app.resolve::<Catalog>().await;
+        Ok(sky
+            .stars
+            .iter()
+            .map(|s| format!("/stars/{}", s.hip))
+            .chain(sky.groups.keys().map(|key| format!("/atlas/{key}")))
+            .collect())
+    }
+}
+
+pub async fn atlas(sky: Inject<Catalog>) -> View {
+    let mut groups: Vec<_> = sky
+        .groups
+        .iter()
+        .map(|(code, name)| (code, name, sky.members(code).count()))
+        .collect();
+    groups.sort_by_key(|(_, name, _)| *name);
+    view("atlas", data! { groups, stars => &sky.stars[..12] })
+}
+
+pub async fn group(Params(code): Params<String>, sky: Inject<Catalog>) -> laravel::Result<View> {
+    let name = sky.groups.get(&code).ok_or_else(|| laravel::abort(404))?;
+    let stars: Vec<_> = sky.members(&code).collect();
+    Ok(view("group", data! {name, code, stars}))
+}
+
+pub async fn star(Params(id): Params<u32>, sky: Inject<Catalog>) -> laravel::Result<View> {
+    let &index = sky.by_id.get(&id).ok_or_else(|| laravel::abort(404))?;
+    let star = &sky.stars[index];
+    let neighbors: Vec<_> = sky
+        .members(&star.con)
+        .filter(|s| s.hip != id)
+        .take(4)
+        .collect();
+    Ok(view(
+        "star",
+        data! {star, neighbors, constellation => &sky.groups[&star.con]},
+    ))
+}
+
+pub async fn catalog(sky: Inject<Catalog>) -> Json<serde_json::Value> {
+    Json(serde_json::to_value(&*sky).expect("catalog contains only JSON fields"))
+}
+
+// These paths are discovered by crawling links from the constellation pages.
+pub async fn download(
+    Params(file): Params<String>,
+    sky: Inject<Catalog>,
+) -> laravel::Result<Response> {
+    use std::fmt::Write;
+    let code = file
+        .strip_suffix(".csv")
+        .filter(|s| sky.groups.contains_key(*s))
+        .ok_or_else(|| laravel::abort(404))?;
+    let mut csv = String::from("hip,ra_hours,dec_degrees,magnitude\n");
+    for s in sky.members(code) {
+        writeln!(csv, "{},{},{},{}", s.hip, s.ra, s.dec, s.mag).expect("writing to String");
+    }
+    Ok(([("content-type", "text/csv; charset=utf-8")], csv).into_response())
+}

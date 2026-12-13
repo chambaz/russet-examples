@@ -1,0 +1,8 @@
+{% extends "base" %}
+{% block meta %}{{ seo(title="Search Sidereal") }}{% endblock %}
+{% block content %}
+<h1>Search</h1>
+<label>Star, constellation or article<input type="search" id="query" placeholder="Try Sirius, Orion or moonlight"></label>
+<noscript>Search needs JavaScript. <a href="/atlas/">Browse the atlas</a> instead.</noscript>
+<p role="status"></p><div class="list" id="results"></div>
+{% endblock %}

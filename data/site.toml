@@ -1,0 +1,23 @@
+title = "Sidereal"
+description = "A field atlas of bright stars, observing charts and notebooks for the night sky."
+image = "/photos/ridge.jpg"
+
+[[nav]]
+name = "Star atlas"
+url = "/atlas/"
+
+[[nav]]
+name = "Sky charts"
+url = "/sky/"
+
+[[nav]]
+name = "Guides"
+url = "/guides/"
+
+[[nav]]
+name = "Journal"
+url = "/journal/"
+
+[[nav]]
+name = "About"
+url = "/about/"

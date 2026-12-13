@@ -1,0 +1,18 @@
+{% extends "base" %}
+{% block meta %}{{ seo(title=data.sky.months[month-1] ~ " sky at " ~ ("35° S" if south else "40° N")) }}{% endblock %}
+{% block content %}
+{% set suffix = "south/" if south else "" %}
+<div class="split">
+<div><div class="kicker">Mid-month · 21:00 solar time</div>
+<h1>{{ data.sky.months[month-1] }} sky</h1>
+<nav><a href="/sky/{{ month }}/" {% if not south %}aria-current="page"{% endif %}>40° North</a><a href="/sky/{{ month }}/south/" {% if south %}aria-current="page"{% endif %}>35° South</a></nav>
+<p>Hold the chart overhead. Turn it until the compass point nearest you matches the direction you face. The center is straight up.</p>
+<nav><a href="/sky/{{ previous }}/{{ suffix }}">← {{ data.sky.months[previous-1] }}</a><a href="/sky/{{ next }}/{{ suffix }}">{{ data.sky.months[next-1] }} →</a></nav>
+<details><summary>Jump to a month</summary>
+<nav>{% for name in data.sky.months %}<a href="/sky/{{ loop.index }}/{{ suffix }}">{{ name }}</a>{% endfor %}</nav>
+</details>
+<p><a href="/guides/charts/time/">How accurate is this chart?</a></p>
+</div>{% include "chart" %}
+</div>
+<h2>Chart landmarks</h2>{% set stars = picks %}{% include "stars" %}
+{% endblock %}

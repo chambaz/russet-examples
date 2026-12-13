@@ -1,0 +1,18 @@
+{% extends "base" %}
+{% block meta %}{{ seo(title="A field guide to the night sky") }}{% endblock %}
+{% block hero %}
+<section class="hero"><div class="wrap split">
+  <div><div class="kicker">A field guide to the stars</div>
+    <h1>The night sky,<br><em>charted.</em></h1>
+    <p>Find your way among 2,848 stars in all 88 constellations, from either side of the equator.</p>
+    <a class="button" href="/atlas/">Explore the atlas <span>↗</span></a>
+  </div>
+  <a class="plate" href="/sky/1/">{% include "chart" %}<span class="kicker">January · 40° N · 21:00 ↗</span></a>
+</div></section>
+{% endblock %}
+{% block content %}
+<div class="row"><h2>From the journal</h2><a href="/journal/">All entries →</a></div>
+{% set posts = entries("journal", limit=3) %}{% include "cards" %}
+<div class="row"><h2>Out in the field</h2><a href="/guides/">All guides →</a></div>
+{% set posts = entries("guides",limit=3) %}{% include "cards" %}
+{% endblock %}

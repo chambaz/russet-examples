@@ -1,0 +1,10 @@
+{% extends "base" %}
+{% block meta %}{{ seo(title="Data and credits") }}{% endblock %}
+{% block content %}
+<article><h1>Data &amp; credits</h1>
+<p>The atlas, charts and CSV files adapt David Nash’s <a href="https://github.com/astronexus/HYG-Database">HYG Star Database v4.1</a> under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. These adaptations use the same license.</p>
+<p>We kept stars with a HIP number, a constellation and an apparent magnitude of 5.5 or brighter. We rounded J2000 coordinates, converted parsecs to light-years and omitted unknown distances. Some component names are informal.</p>
+<a href="/catalog.json" download>Download the catalog (JSON) ↓</a>
+<h2>Photography</h2><p>Images from <a href="https://unsplash.com/license">Unsplash</a> illustrate the articles. They are not identification charts.</p>
+<h2>Follow the journal</h2><nav><a href="/atom.xml">Atom feed</a><a href="/rss.xml">RSS feed</a></nav></article>
+{% endblock %}

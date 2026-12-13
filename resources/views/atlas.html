@@ -1,0 +1,12 @@
+{% extends "base" %}
+{% block meta %}{{ seo(title="Star atlas") }}{% endblock %}
+{% block content %}
+<div class="kicker">HYG 4.1 · Magnitude ≤ 5.5</div><h1>Star atlas</h1>
+<p>Choose a constellation or <a href="/search/">find a star by name or HIP number</a>.</p>
+<label>Filter constellations <input id="filter" type="search" placeholder="Orion, UMa…"></label>
+<div class="groups">{% for code,name,count in groups %}
+<a href="/atlas/{{ code }}/"><span>{{ name }} <small>{{ code }}</small></span>{{ count }}</a>
+{% endfor %}</div>
+<p hidden id="empty">No matching constellations.</p>
+<h2>The brightest dozen</h2>{% include "stars" %}
+{% endblock %}
