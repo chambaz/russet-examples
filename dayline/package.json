@@ -1,10 +1,10 @@
 {
   "private": true,
   "scripts": {
-    "test": "node node_modules/@russet/inertia/export.mjs python3 scripts/verify.py",
+    "test": "node node_modules/russet-inertia/export.mjs python3 scripts/verify.py",
     "build:ssr": "vite build && vite build --ssr",
-    "export": "node node_modules/@russet/inertia/export.mjs --release",
-    "render": "node node_modules/@russet/inertia/export.mjs"
+    "export": "node node_modules/russet-inertia/export.mjs --release",
+    "render": "node node_modules/russet-inertia/export.mjs"
   },
   "devDependencies": {
     "playwright": "^1.66.0"
@@ -14,11 +14,11 @@
     "@inertiajs/core": "3.8.0",
     "@inertiajs/react": "3.8.0",
     "@inertiajs/vite": "3.8.0",
-    "@russet/inertia": "git+https://github.com/chambaz/russet.git#8c99280479c1d81fc26bf8ca7abbf1db29bea50f::path:packages/inertia",
     "@vitejs/plugin-react": "6.1.1",
     "laravel-vite-plugin": "3.2.0",
     "react": "19.3.0",
     "react-dom": "19.3.0",
+    "russet-inertia": "0.1.0-rc.1",
     "vite": "8.3.8"
   }
 }

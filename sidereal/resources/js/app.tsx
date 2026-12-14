@@ -1,5 +1,5 @@
 import { createInertiaApp, Link, usePage } from '@inertiajs/react'
-import { published, staticClient } from '@russet/inertia'
+import { published, staticClient } from 'russet-inertia'
 import { useState } from 'react'
 
 function usePath() {
