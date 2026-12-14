@@ -78,6 +78,22 @@ try {
   await other.waitForSelector("#book button", { state: "detached" });
   assert.equal((await request(a, "read")).data.book.recipes.length, 0);
   assert.equal((await request(b, "read")).data.book.recipes.length, 1);
+  await b.click("#book button");
+  await b.fill("[name=title]", "Sunday dinner");
+  await b.getByText("Sun", { exact: true }).check();
+  await b.click("#editor button:first-of-type");
+  await b.getByText("Sunday dinner", { exact: true }).waitFor();
+  await b.click("#new");
+  await b.fill("[name=title]", "Side salad");
+  await b.fill(
+    "[name=ingredients]",
+    "0.1 kg cherry tomatoes\n2 whole cherry tomatoes",
+  );
+  await b.getByText("Tue", { exact: true }).check();
+  await b.click("#editor button:first-of-type");
+  await b.getByText("Side salad", { exact: true }).waitFor();
+  assert.match(await b.textContent("#list"), /250 g cherry tomatoes/);
+  assert.match(await b.textContent("#list"), /2 whole cherry tomatoes/);
   for (const page of [a, b])
     assert.equal(
       (

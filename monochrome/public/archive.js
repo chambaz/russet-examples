@@ -4,12 +4,13 @@ if (dialog) {
   let current;
   function show(i) {
     current = (i + plates.length) % plates.length;
-    dialog.querySelector("img").replaceWith(plates[current].firstElementChild.cloneNode());
+    const image = plates[current].querySelector("img").cloneNode();
+    dialog.querySelector("img").replaceWith(image);
     dialog.showModal();
   }
-  plates.forEach((button, i) => button.onclick = () => show(i));
+  plates.forEach((button, i) => (button.onclick = () => show(i)));
   dialog.onclick = () => dialog.close();
-  dialog.onkeydown = event => {
+  dialog.onkeydown = (event) => {
     if (event.key === "ArrowLeft") show(current - 1);
     if (event.key === "ArrowRight") show(current + 1);
   };
@@ -29,22 +30,29 @@ if (input) {
     if (!query) return;
     status.textContent = "Searching…";
     try {
-      index ??= fetch(base + "search.json").then(response => response.json());
+      index ??= fetch(base + "search.json").then((response) => response.json());
       const entries = await index;
       if (query !== input.value.trim().toLowerCase()) return;
-      const matches = entries.filter(row =>
-        `${row.title} ${row.description} ${row.content}`.toLowerCase().includes(query));
+      const matches = entries.filter((row) =>
+        `${row.title} ${row.description} ${row.content}`
+          .toLowerCase()
+          .includes(query),
+      );
       status.textContent = `${matches.length} results`;
       let offset = 0;
       const more = document.createElement("button");
       more.textContent = "Show more";
       more.onclick = () => {
         more.remove();
-        for (const entry of matches.slice(offset, offset+48)) {
+        for (const entry of matches.slice(offset, offset + 48)) {
           const link = document.createElement("a");
           link.className = "row";
           link.href = entry.url;
-          link.append(document.createElement("span"), document.createElement("strong"), entry.description);
+          link.append(
+            document.createElement("span"),
+            document.createElement("strong"),
+            entry.description,
+          );
           link.children[1].textContent = entry.title;
           results.append(link);
         }

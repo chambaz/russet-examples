@@ -29,7 +29,7 @@ for n in range(50000 if args.stress else len(rows)):
     key, title, artist, date, medium, credit, tags, city, country, year = json.loads(rows[n % len(rows)])
     slug = key if n < len(rows) else f"stress-{n}"
     author = artist.replace("|", " / ") or "Uncredited"
-    meta = dict(title=f"{title or 'Untitled'} · {slug}", description=f"{author}, {date}. {medium}",
+    meta = dict(title=f"{title or 'Untitled'} · {slug}", description=f"{author}, {date.strip()}. {medium}",
                 maker=author, place=city or country, year=year, subject=tags.replace("|", ", "),
                 credit=credit, number=key, date="2026-09-01")
     if key in images and slug == key:
@@ -37,7 +37,7 @@ for n in range(50000 if args.stress else len(rows)):
     text = "---\n" + "".join(f"{k}: {json.dumps(v,ensure_ascii=False)}\n" for k,v in meta.items())
     path = folder / f"{slug}.md"
     expected.add(path)
-    text += f"---\n{meta['place']} {meta['subject']}\n"
+    text += f"---\n{year} {meta['place']} {meta['subject']}\n"
     if not path.exists() or path.read_text() != text:
         path.write_text(text)
 for path in folder.glob("*.md"):

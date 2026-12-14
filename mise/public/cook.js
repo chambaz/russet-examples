@@ -15,9 +15,8 @@ function measure(line, factor) {
   if (!match) return [line.trim(), null];
   const [, amount, raw, name] = match;
   const unit = raw.toLowerCase();
-  const [base, ratio] = { kg: ["g", 1000], l: ["ml", 1000], tbsp: ["tsp", 3] }[
-    unit
-  ] ?? [unit, 1];
+  const units = { kg: ["g", 1000], l: ["ml", 1000], tbsp: ["tsp", 3] };
+  const [base, ratio] = Object.hasOwn(units, unit) ? units[unit] : [unit, 1];
   return [
     `${base} ${name.trim().toLowerCase()}`,
     Number(amount) * factor * ratio,
@@ -29,7 +28,10 @@ if ($("#size")) {
     copy = $("#copy"),
     url = new URL(copy.href);
   size.oninput = () => {
-    if (!size.checkValidity() || !size.value) return;
+    if (!size.checkValidity() || !size.value) {
+      copy.removeAttribute("href");
+      return;
+    }
     for (const li of all("[data-line]")) {
       const [key, n] = measure(li.dataset.line, size.value / 2);
       li.textContent = `${quantity(n)} ${key}`;
@@ -69,15 +71,19 @@ if ($("#login")) {
   function run(fn) {
     return async (event) => {
       event?.preventDefault();
-      if (busy) return;
+      if (busy) {
+        if (event?.target.type === "checkbox")
+          event.target.checked = !event.target.checked;
+        return;
+      }
       busy = true;
       $("#message").textContent = "";
       try {
         await fn();
       } catch (e) {
-        if (dialog.open) dialog.close();
-        $("#message").textContent = e.message;
-        $("#message").scrollIntoView();
+        const message = dialog.open ? $("#editor-error") : $("#message");
+        message.textContent = e.message;
+        message.scrollIntoView();
       } finally {
         busy = false;
       }
@@ -93,6 +99,7 @@ if ($("#login")) {
   }
   function edit(i, recipe = {}) {
     editing = i;
+    $("#editor-error").textContent = "";
     form.reset();
     for (const [name, value] of Object.entries({
       title: "",
