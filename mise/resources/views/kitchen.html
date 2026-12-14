@@ -1,0 +1,26 @@
+{% extends "base" %}
+{% block meta %}<title>My kitchen · Mise</title><meta name="robots" content="noindex">{% endblock %}
+{% block body %}
+<h1>My kitchen</h1><p id="message" role="alert"></p>
+<form id="login" hidden><p>Create a private cookbook or enter your access key from another device.</p>
+<button type="button" id="create">Create my kitchen</button>
+<label>Access key<input name="code" type="password" required autocomplete="current-password"></label><button>Sign in</button></form>
+<div id="private" hidden>
+<div id="key" hidden>Save this key somewhere safe. It gives full access to your kitchen and appears only once.<pre></pre></div>
+<button id="new">New recipe</button> <button id="logout">Sign out</button>
+<section class="grid"><div><h2>Cookbook</h2><div id="book"></div>
+<h2>This week</h2><div id="week"></div></div>
+<div><h2>Shopping list</h2><div id="list"></div></div></section>
+<button id="erase">Delete my kitchen</button></div>
+<dialog><form id="editor"><h2>Recipe</h2>
+<label>Name<input name="title" required maxlength="120"></label>
+<label>Collection<input name="collection" maxlength="80"></label>
+<label>Ingredients, one per line (e.g. 100 g rice)<textarea required name="ingredients"></textarea></label>
+<label>Method<textarea name="method"></textarea></label>
+<label>Private notes<textarea name="notes"></textarea></label>
+<label>Original servings<input required type="number" min="1" max="100" name="base"></label>
+<label>Planned servings<input required type="number" min="1" max="100" name="servings"></label>
+<fieldset><legend>Plan dinners</legend></fieldset>
+<button>Save recipe</button> <button type="button" id="cancel">Cancel</button> <button type="button" id="remove">Delete recipe</button>
+</form></dialog>
+{% endblock %}

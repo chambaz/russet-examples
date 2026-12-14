@@ -4,11 +4,15 @@ Standalone [Laravel Rust](https://github.com/laravel/rust-framework) application
 
 <a href="sidereal/"><img src="sidereal/preview.jpg" width="49%" alt="Sidereal star atlas and sky chart"></a>
 <a href="dayline/"><img src="dayline/preview.jpg" width="49%" alt="Dayline subway planner with Times Square to South Ferry selected"></a>
+<a href="monochrome/"><img src="monochrome/preview.jpg" width="49%" alt="Monochrome photography magazine"></a>
+<a href="mise/"><img src="mise/preview.jpg" width="49%" alt="Mise recipe library"></a>
 
 | Example | What to try | What it tests |
 | --- | --- | --- |
 | [Sidereal](sidereal/) | Explore 2,848 stars, browse 88 constellations and compare monthly sky charts. | Catalog search, computed charts, image processing and a 10,000-article stress test. |
 | [Dayline](dayline/) | Find a direct NYC subway ride, compare arrival times and save a departure to your calendar. | Overlapping train routes, 6,241 directional timetables and nearly a million departure options. |
+| [Monochrome](monochrome/) | Read an issue and follow a photographer into the archive. | 10,000 records, two feeds and sitemap splitting at 50,000 entries. |
+| [Mise](mise/) | Scale a recipe and plan dinner. | Public exports alongside private PostgreSQL data and Laravel routes. |
 
 ## Run an example
 
@@ -26,13 +30,15 @@ Open <http://127.0.0.1:8080/>. To publish, set `APP_URL` in `.env`, rebuild and 
 
 ## Verify the examples
 
+For Mise, follow its [database setup](mise/README.md) and export `TEST_DATABASE_URL` for a disposable PostgreSQL instance before running the loop.
+
 GitHub Actions runs the stress suites on pull requests and pushes to `main`. To compare build phases locally, run `cargo run --release --locked -- russet:check --timings` from an app directory. For an audit of indexable pages, use `russet:check --seo --json`.
 
 From the repository root, with Python 3.10+, Node.js 22+ and Chromium:
 
 ```sh
 export CHROMIUM_PATH=/usr/bin/chromium
-for app in sidereal dayline monochrome; do
+for app in sidereal dayline monochrome mise; do
   (
     set -e
     cd "$app"

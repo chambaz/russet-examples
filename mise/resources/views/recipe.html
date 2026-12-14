@@ -1,0 +1,10 @@
+{% extends "base" %}
+{% block body %}
+<article><img src="/{{ page.data.photo }}.jpg" alt="{{ page.title }}"><small>{{ page.data.style }} · {{ page.data.minutes }} min</small>
+<h1>{{ page.title }}</h1>
+<label>Servings <input id="size" type="number" min="1" max="100" value="2"></label>
+<ul>{% for line in page.data.ingredients %}<li data-line="{{ line }}">{{ line }}</li>{% endfor %}</ul>
+<div id="method">{{ content }}</div>
+<a class="button" id="copy" href="/kitchen?recipe={{ page.slug }}">Save a copy</a>
+<button id="print">Print</button></article>
+{% endblock %}

@@ -1,0 +1,177 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: auto;
+  max-width: 1250px;
+  padding: 0 5vw;
+  background: #fffaf1;
+  color: #342719;
+  font:
+    17px/1.55 system-ui,
+    sans-serif;
+}
+a {
+  color: inherit;
+}
+header,
+nav,
+.heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+header,
+footer {
+  padding: 1.4rem 0;
+  border-bottom: 1px solid #ded4c0;
+}
+header a,
+.card,
+.button {
+  text-decoration: none;
+}
+.logo,
+h1,
+h2 {
+  font:
+    normal clamp(2.6rem, 5vw, 5.4rem) / 1.05 Georgia,
+    serif;
+  letter-spacing: -0.045em;
+  margin: 0.6em 0;
+}
+.logo {
+  font-size: 46px;
+  font-weight: bold;
+  font-style: italic;
+  color: #99401c;
+  margin: 0;
+}
+h2 {
+  font-size: clamp(1.9rem, 3vw, 3rem);
+  margin: 0.25em 0;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2.4rem;
+  margin: 2rem 0;
+}
+img {
+  width: 100%;
+  border-radius: 22px;
+  display: block;
+  margin-bottom: 1.2rem;
+}
+.card:hover h2 {
+  text-decoration: underline;
+}
+small {
+  color: #8f391a;
+  font-weight: 600;
+}
+article,
+form {
+  max-width: 660px;
+  margin: 2rem auto;
+}
+.button,
+button,
+input,
+textarea {
+  font: inherit;
+  border: 1px solid #cfc4b1;
+  border-radius: 12px;
+  padding: 0.7rem 1rem;
+  background: white;
+  color: inherit;
+  max-width: 100%;
+}
+button,
+.button {
+  background: #365439;
+  color: white;
+  cursor: pointer;
+  border: none;
+  display: inline-block;
+  margin: 0.25rem 0;
+}
+button:hover,
+.button:hover {
+  background: #233923;
+}
+dialog {
+  border: 0;
+  border-radius: 18px;
+  width: min(600px, 94vw);
+  padding: 1.5rem;
+  background: #fffaf1;
+}
+dialog::backdrop {
+  background: #24160080;
+}
+label {
+  display: block;
+  margin: 1em 0;
+}
+form input:not([type="checkbox"]),
+textarea,
+#book button {
+  display: block;
+  width: 100%;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+textarea {
+  min-height: 7em;
+}
+fieldset {
+  border: 1px solid #cfc4b1;
+}
+fieldset label {
+  display: inline-block;
+  margin: 0.5em;
+}
+pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  background: #f6e6bf;
+  padding: 1em;
+}
+#remove,
+#erase,
+#message {
+  color: #90321c;
+  background: transparent;
+}
+footer {
+  border-top: 1px solid #ded4c0;
+  margin-top: 4em;
+}
+@media (max-width: 700px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+  header,
+  nav {
+    gap: 0.55rem;
+    font-size: 15px;
+  }
+  .logo {
+    font-size: 36px;
+  }
+}
+@media print {
+  header,
+  footer,
+  img,
+  button,
+  .button {
+    display: none;
+  }
+  body {
+    background: white;
+  }
+}
