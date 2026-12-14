@@ -1,6 +1,6 @@
 # Mise
 
-[Live cookbook](https://mise-production-8f13634b.up.railway.app/) · Railway root `/mise` · health check `GET /` · verified on RC4 (`60ce993`).
+[Live cookbook](https://mise.russet.site/) · Railway root `/mise` · health check `GET /` · verified on RC4 (`60ce993`).
 
 Four original recipes, a private cookbook and a weekly dinner planner. Search the public recipes by ingredient, cuisine or diet. Adjust servings, save a copy and choose dinner days. Save the access key shown on creation. Anyone with the key can open or delete the cookbook. There is no email recovery.
 
