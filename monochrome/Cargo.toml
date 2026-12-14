@@ -1,0 +1,19 @@
+[package]
+name = "monochrome"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.99"
+publish = false
+
+[lib]
+name = "app"
+
+[dependencies]
+russet = { git = "https://github.com/chambaz/russet.git", rev = "896577b6daf9e62961cb2605a444c5cce9a7e365", version = "=0.1.0-rc.3", features = ["images"] }
+laravel-rust = { version = "=0.3.0", default-features = false, features = ["minijinja"] }
+async-trait = "0.1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[profile.dev.package."*"]
+debug = 0

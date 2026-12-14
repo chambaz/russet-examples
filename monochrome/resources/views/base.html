@@ -1,0 +1,10 @@
+<!doctype html>
+<html lang="en" data-base="{{ site.base_path }}"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+{% block meta %}{{ seo() }}{% endblock %}
+<link rel="stylesheet" href="/print.css"><script defer src="/archive.js"></script></head>
+<body><header><a href="/">Monochrome</a><nav><a href="/issue/">Issue 01</a><a href="/archive/">Archive</a></nav></header>
+<main>{% block body %}{% endblock %}</main>
+<footer>Monochrome · Photography &amp; visual culture
+<nav><a href="/issue.xml">Journal feed</a><a href="/archive.xml">Archive feed</a></nav></footer>
+<p>Collection records and plates: <a href="https://www.metmuseum.org/about-the-met/policies-and-documents/open-access">The Metropolitan Museum of Art, Open Access</a>.</p></body></html>

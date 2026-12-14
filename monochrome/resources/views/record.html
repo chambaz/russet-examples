@@ -1,0 +1,9 @@
+{% extends "base" %}
+{% block body %}
+<small>The Met / {{ page.data.number }}</small><h1>{{ page.title }}</h1>
+{% if page.data.plate is defined %}<img src="/plates/{{ page.data.plate }}.jpg" alt="{{ page.title }}">{% endif %}
+<article><p>{{ page.description }}</p>
+<a href="/archive/?q={{ page.data.maker|urlencode }}">More by {{ page.data.maker }}</a>
+<p>{{ page.data.place }} {{ page.data.subject }}</p><p>{{ page.data.credit }}</p>
+<a href="https://www.metmuseum.org/art/collection/search/{{ page.data.number }}">Original record at The Met ↗</a></article>
+{% endblock %}
