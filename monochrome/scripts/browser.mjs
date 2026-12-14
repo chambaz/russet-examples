@@ -19,6 +19,6 @@ try {
     await page.fill("#query","Sir John Herschel");
     await page.locator("#results a[href$='/archive/282065/']").click();
     assert.match(await page.title(), /Herschel/);
-    assert(await page.locator("main img").evaluate(img=>img.naturalWidth>0));
+    await page.locator("main img").evaluate(img=>img.decode());
   }
 } finally {await browser.close()}
