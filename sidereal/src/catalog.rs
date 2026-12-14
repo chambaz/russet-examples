@@ -1,4 +1,8 @@
 use laravel::{Application, container::Inject, prelude::*, view::View};
+use laravel::{
+    head::Head,
+    inertia::{self, Page, props},
+};
 use russet::RouteProvider;
 use serde::{Deserialize, Serialize};
 use std::collections::BTreeMap;
@@ -87,13 +91,34 @@ pub async fn atlas(sky: Inject<Catalog>) -> View {
     view("atlas", data! { groups, stars => &sky.stars[..12] })
 }
 
-pub async fn group(Params(code): Params<String>, sky: Inject<Catalog>) -> laravel::Result<View> {
-    let name = sky.groups.get(&code).ok_or_else(|| laravel::abort(404))?;
-    let stars: Vec<_> = sky.members(&code).collect();
-    Ok(view("group", data! {name, code, stars}))
+fn metadata(path: &str, title: String, description: String) {
+    let root = laravel::config().app.url.trim_end_matches('/').to_owned();
+    laravel::head::merge(
+        Head::new()
+            .title(format!("{title} · Sidereal"))
+            .description(description)
+            .canonical_url(format!("{root}{path}")),
+    );
 }
 
-pub async fn star(Params(id): Params<u32>, sky: Inject<Catalog>) -> laravel::Result<View> {
+pub async fn group(Params(code): Params<String>, sky: Inject<Catalog>) -> laravel::Result<Page> {
+    let name = sky.groups.get(&code).ok_or_else(|| laravel::abort(404))?;
+    let stars: Vec<_> = sky.members(&code).collect();
+    metadata(
+        &format!("/atlas/{code}/"),
+        format!("{name} star atlas"),
+        format!(
+            "{} bright stars in {name}, ordered by visual magnitude.",
+            stars.len()
+        ),
+    );
+    Ok(inertia::render(
+        "Group",
+        props! {name => name.clone(), code => code, stars => serde_json::json!(stars)},
+    ))
+}
+
+pub async fn star(Params(id): Params<u32>, sky: Inject<Catalog>) -> laravel::Result<Page> {
     let &index = sky.by_id.get(&id).ok_or_else(|| laravel::abort(404))?;
     let star = &sky.stars[index];
     let neighbors: Vec<_> = sky
@@ -101,9 +126,18 @@ pub async fn star(Params(id): Params<u32>, sky: Inject<Catalog>) -> laravel::Res
         .filter(|s| s.hip != id)
         .take(4)
         .collect();
-    Ok(view(
-        "star",
-        data! {star, neighbors, constellation => &sky.groups[&star.con]},
+    let name = &sky.groups[&star.con];
+    metadata(
+        &format!("/stars/{id}/"),
+        format!("{} · {name}", star.name),
+        format!(
+            "Find {} in {name}. Visual magnitude {}, declination {}°.",
+            star.name, star.mag, star.dec
+        ),
+    );
+    Ok(inertia::render(
+        "Star",
+        props! {star => serde_json::json!(star), neighbors => serde_json::json!(neighbors), name => name.clone()},
     ))
 }
 

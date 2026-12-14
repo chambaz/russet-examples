@@ -24,8 +24,14 @@ try {
     await page.fill("#filter", "ori");
     await page.locator('.groups a[href$="/Ori/"]').click();
     await check("Orion");
+    await page.evaluate(() => { window.atlas = true });
     await page.getByText("Rigel", {exact:true}).click();
     await check("Rigel");
+    await page.getByText("Compare star").click();
+    await page.locator("main > div > .list a").first().click();
+    await page.waitForFunction(() => document.querySelector("h1").textContent !== "Rigel");
+    assert.equal(await page.evaluate(() => window.atlas), true);
+    await page.locator("aside").getByText("Rigel").waitFor();
     await page.locator(".search").click();
     await page.fill("#query", "32349");
     await page.getByText(/Sirius · Canis Major/).click();

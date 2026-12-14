@@ -20,23 +20,6 @@ if (filter) {
 const query = document.querySelector("#query");
 if (query) search();
 
-const latitude = document.querySelector("#latitude");
-if (latitude) {
-  const result = document.querySelector("output");
-  latitude.oninput = () => {
-    if (!latitude.validity.valid) {
-      result.textContent = "Enter a latitude from −90° to 90°.";
-      return;
-    }
-    const altitude = 90 - Math.abs(latitude.valueAsNumber - Number(result.dataset.dec));
-    result.textContent = altitude < 0
-      ? "Below the horizon at this latitude."
-      : `Highest point: ${altitude.toFixed(1)}° above the horizon.`;
-  };
-  document.querySelector("#planner").hidden = false;
-  latitude.oninput();
-}
-
 async function search() {
   const status = document.querySelector("[role=status]");
   const results = document.querySelector("#results");

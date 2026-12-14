@@ -48,6 +48,7 @@ def inspect(folder, prefix="", drafts=False):
     catalog = json.loads(read("catalog.json"))
     assert catalog == json.loads((root / "catalog.json").read_text())
     assert len(catalog["groups"]) == 88 and len(catalog["stars"]) == 2848
+    assert len(list((folder / "_russet/inertia").rglob("*.json"))) == 2936
     assert crawled == ({f"/sky/{m}/south/" for m in range(1, 13)} |
                        {f"/download/{c}.csv" for c in catalog["groups"]})
     for code in catalog["groups"]:
@@ -129,7 +130,7 @@ def bulk(site, baseline):
 
 
 def verify(stress):
-    for directory in ("resources", "content", "data", "public"):
+    for directory in ("resources", "content", "data", "public", "bootstrap/ssr"):
         shutil.copytree(root / directory, directory)
     shutil.copy(root / ".env.example", ".env")
     site = Path("_site")

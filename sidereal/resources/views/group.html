@@ -1,7 +1,0 @@
-{% extends "base" %}
-{% block meta %}{{ seo(title=name ~ " star atlas", description=stars|length ~ " bright stars in " ~ name ~ ", ordered by visual magnitude.") }}{% endblock %}
-{% block content %}
-<a href="/atlas/">← Star atlas</a><h1>{{ name }}</h1>
-<p>{{ stars|length }} stars · Brightest first · <a download href="/download/{{ code }}.csv">Download CSV ↓</a></p>
-{% include "stars" %}
-{% endblock %}

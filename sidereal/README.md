@@ -1,9 +1,16 @@
 # Sidereal
 
-[Live atlas](https://sidereal.russet.site/) · Railway root `/sidereal` · health check `GET /` · verified on RC4 (`ed899eb`).
+Build the public pages with Node 24 (npm 11.10 or newer) and Rust 1.99.
+Set `APP_URL` before the export.
+The build starts one local Inertia renderer on port 13714 and stops it before
+deployment. Use `npm test -- --stress` for the full publishing checks.
+
+[Live atlas](https://sidereal.russet.site/) · Railway root `/sidereal` · health check `GET /`.
+
+The constellation and star pages use Inertia. Add a star to the comparison list, open a related star and compare magnitudes. Search still loads its own index.
 
 Sidereal is a static field guide to 2,848 bright stars across 88 constellations. It
-pins Russet 0.1.0-rc.4 at Git commit `11797d9` with Laravel Rust 0.3.0. The catalog,
+uses Laravel Rust 0.3.0 with the Russet Inertia feature. The catalog,
 photos and articles are local. The site needs no database or runtime server.
 
 ## Preview
@@ -12,7 +19,8 @@ Use Rust 1.99 or later. Run these commands from the project root:
 
 ```sh
 cp .env.example .env
-cargo run --release --locked -- russet:build
+npm ci
+npm run export
 cargo run --release --locked -- russet:serve --port 8080
 ```
 
@@ -20,7 +28,7 @@ Open <http://127.0.0.1:8080/>. Set `APP_URL` to the final public URL before
 publishing `_site/`. For example, `https://example.org/field` builds links
 for a server that mounts the contents of `_site/` at `/field/`.
 
-Use `russet:build --drafts` and `russet:serve --drafts` for a separate
+Use `npm run render -- cargo run --release --locked -- russet:build --drafts` and `russet:serve --drafts` for a separate
 `_site-drafts/` preview. Run `russet:list` to see where each target came from.
 
 ## What the build exercises
@@ -45,7 +53,7 @@ Use `russet:build --drafts` and `russet:serve --drafts` for a separate
 
 ## Reproduce the checks
 
-The integration suite needs Python 3.10+, Node.js 22+ and Chromium. Install
+The integration suite needs Python 3.10+, Node.js 24 and Chromium. Install
 Playwright’s browser with `npx playwright install chromium` or set
 `CHROMIUM_PATH` to your local Chromium executable.
 
