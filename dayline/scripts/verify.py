@@ -76,6 +76,7 @@ def inspect(prefix=""):
     pages = json.loads((site / ".russet-manifest.json").read_text())["pages"]
     info = json.loads((site / "publication.json").read_text())
     assert info == dict(targets=len(pages), stations=115, articles=9, rides=6241)
+    assert len(list((site / "_russet/inertia/ride").rglob("*.json"))) == 6241
     assert sum(p["source"] == "crawled" for p in pages) == 115
     assert all((site / p["output_path"]).is_file() for p in pages)
     docs = json.loads((site / "search.json").read_text())
@@ -91,7 +92,7 @@ def inspect(prefix=""):
     for path, output in public.items():
         html = (site / output).read_text()
         assert f'rel="canonical" href="{origin}{prefix}{path}"' in html, path
-        title = re.search("<title>(.*?)</title>", html)[1]
+        title = re.search(r"<title(?: [^>]*)?>(.*?)</title>", html)[1]
         assert title not in titles, (path, titles.get(title), title)
         titles[title] = path
     check_timetable(prefix)
@@ -124,6 +125,7 @@ def verify(stress):
     for directory in ("content", "public", "data", "resources"):
         shutil.copytree(root / directory, directory)
     shutil.copy(root / ".env.example", ".env")
+    shutil.copytree(root / "bootstrap/ssr", "bootstrap/ssr")
     run(workers=1)
     inspect()
     browser()
