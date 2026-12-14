@@ -14,15 +14,27 @@ Standalone [Laravel Rust](https://github.com/laravel/rust-framework) application
 | [Monochrome](monochrome/) | Read an issue and follow a photographer into the archive. | 10,000 records, two feeds and sitemap splitting at 50,000 entries. |
 | [Mise](mise/) | Scale a recipe and plan dinner. | Public exports alongside private PostgreSQL data and Laravel routes. |
 
+## Inertia journeys
+
+Each app publishes HTML and navigation JSON for selected public pages. Node
+runs only during the build. The three static apps serve files with Caddy.
+Mise serves its public files alongside the private Laravel kitchen.
+
+<a href="sidereal/resources/js/"><img src="sidereal/journey.jpg" width="49%" alt="Rigel in the comparison list while reading about Betelgeuse"></a>
+<a href="dayline/resources/js/"><img src="dayline/journey.jpg" width="49%" alt="Grand Central to Flushing departures with time and sort controls"></a>
+<a href="monochrome/resources/js/"><img src="monochrome/journey.jpg" width="49%" alt="Where the mountain ends, a photo essay with a reading control"></a>
+<a href="mise/resources/js/"><img src="mise/preview.jpg" width="49%" alt="Mise recipe search"></a>
+
 ## Run an example
 
-Use Rust 1.99 or later. The apps pin Laravel Rust 0.3.0 and Russet 0.1.0-rc.4 at commit `11797d9`. For [Monochrome](monochrome/), first run `python3 scripts/archive.py` in the app directory.
+Use Rust 1.99 or later, Node 24 and npm 11. The apps pin the Rust and browser packages to Git revisions. For [Monochrome](monochrome/), first run `python3 scripts/archive.py` in the app directory.
 
 ```sh
 git clone https://github.com/chambaz/russet-examples.git
 cd russet-examples/dayline  # or russet-examples/sidereal
 cp .env.example .env
-cargo run --release --locked -- russet:build
+npm ci
+npm run export
 cargo run --release --locked -- russet:serve --port 8080
 ```
 
@@ -32,9 +44,9 @@ Open <http://127.0.0.1:8080/>. To publish, set `APP_URL` in `.env`, rebuild and 
 
 For Mise, follow its [database setup](mise/README.md) and export `TEST_DATABASE_URL` for a disposable PostgreSQL instance before running the loop.
 
-GitHub Actions runs the stress suites on pull requests and pushes to `main`. To compare build phases locally, run `cargo run --release --locked -- russet:check --timings` from an app directory. For an audit of indexable pages, use `russet:check --seo --json`.
+GitHub Actions runs the stress suites on pull requests and pushes to `main`. To time a check with a renderer, use `npm run render -- cargo run --release --locked -- russet:check --timings` from an app directory. Add `--seo --json` to audit indexable pages.
 
-From the repository root, with Python 3.10+, Node.js 22+ and Chromium:
+From the repository root, with Python 3.10+, Node.js 24 and Chromium:
 
 ```sh
 export CHROMIUM_PATH=/usr/bin/chromium
