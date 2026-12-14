@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  {% block meta %}{{ seo() }}{% endblock %}
+  <link rel="stylesheet" href="{{ asset_url('dayline.css', fingerprint=true) }}">
+  {% if current.collection == "handbook" %}<link rel="stylesheet" href="/giallo-light.css">{% endif %}
+  <script src="{{ asset_url('dayline.js', fingerprint=true) }}" defer></script>
+</head>
+<body>
+<a href="#main" class="skip">Skip to content</a>
+<header><div class="wrap row">
+  <a class="wordmark" href="/">Dayline<span>↗</span></a>
+  <button type="button" id="menu" aria-controls="links" aria-expanded="false" hidden>Menu</button>
+  <nav id="links">{% for link in data.site.links %}<a href="{{ link.path }}">{{ link.name }}</a>{% endfor %}</nav>
+  <a class="search" href="/search/" aria-label="Search"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="M15 15l7 7"/></svg></a>
+</div></header>
+<div class="strip"><div class="wrap row"><span>NYC subway · Wed, Dec 16, 2026</span><a href="/about/">Schedule snapshot · Not live</a></div></div>
+<main class="wrap" id="main">{% block body %}{% endblock %}</main>
+<footer><div class="wrap">
+  <div class="row"><a class="wordmark" href="/">Dayline<span>↗</span></a><nav><a href="/about/">About &amp; data</a><a href="/stations/">All lines</a><a href="/walks.xml">Atom</a><a href="/rss.xml">RSS</a></nav></div>
+  <p>Independent example using MTA New York City Transit schedule data. Check <a href="https://www.mta.info/">MTA service status</a> before traveling.</p>
+</div></footer>
+</body>
+</html>

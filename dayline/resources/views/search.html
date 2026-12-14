@@ -1,0 +1,8 @@
+{% extends "base" %}
+{% block meta %}{{ seo(title="Search Dayline") }}{% endblock %}
+{% block body %}
+<h1>Search</h1>
+<label>Station, walk or help topic<input type="search" id="query" name="query" placeholder="Try Flushing, harbor or express"></label>
+<noscript>Search requires JavaScript. <a href="/stations/">Browse stations</a>.</noscript>
+<p role="status"></p><div class="grid" id="results"></div>
+{% endblock %}

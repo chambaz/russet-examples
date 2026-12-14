@@ -1,0 +1,9 @@
+{% extends "base" %}
+{% block meta %}{{ seo(title="Saved rides / Dayline",noindex=true) }}{% endblock %}
+{% block body %}
+<h1>Saved rides</h1>
+<p>Save a direct ride from its timetable. Your list stays in this browser.</p>
+<noscript>Enable JavaScript to save rides.</noscript>
+<p role="status"></p><div id="saved"></div>
+<a class="primary" href="/">Plan a ride →</a>
+{% endblock %}

@@ -1,0 +1,14 @@
+{% extends "base" %}
+{% block meta %}{{ seo(title="Train " ~ n ~ " to " ~ toward ~ " / Dayline",noindex=true) }}{% endblock %}
+{% block body %}
+<a href="/lines/{{ line }}/">← Line {{ line }}</a>
+<h1>{{ line }} to {{ toward }}</h1>
+<p>Run {{ n }} · {{ calls|length }} stops. Times after 23:59 continue on Dec 17.</p>
+<div class="trace">
+  <table><thead><tr><th>Station</th><th>Arrives</th><th>Departs</th></tr></thead>
+  <tbody>{% for id,name,arr,dep,lat,lon in calls %}
+  <tr id="s{{ id }}" data-lat="{{ lat }}" data-lon="{{ lon }}"><td><a href="/stations/{{ id }}/">{{ name }}</a></td><td>{{ "—" if loop.first else arr }}</td><td>{{ "—" if loop.last else dep }}</td></tr>
+  {% endfor %}</tbody></table>
+  <figure hidden id="trace"><svg viewBox="0 0 340 420" role="img" aria-label="Station coordinates, north up"></svg><figcaption>Stop positions · North up · Straight lines between stops</figcaption></figure>
+</div>
+{% endblock %}

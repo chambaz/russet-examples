@@ -1,0 +1,12 @@
+{% extends "base" %}
+{% block body %}
+<article><a href="/guides/">← City guides</a>
+<h1>{{ page.title }}</h1>
+<small>{{ page.data.area }} / {{ page.data.minutes }} min walk / {{ page.date|date("%d %b %Y") }}{% if page.draft %} / Draft{% endif %}</small>
+{% set photo=resize_image(path=page.data.cover,width=900,format="jpeg",quality=84) %}
+<img src="{{ photo.url }}" width="{{ photo.width }}" height="{{ photo.height }}" alt="{{ page.data.alt }}">
+{{ content }}
+<a class="primary" href="/stations/{{ page.data.station }}/">Trains from this stop →</a>
+<nav>{% for link in page.terms.tags %}<a href="{{ link.permalink }}">#{{ link.name }}</a>{% endfor %}</nav>
+</article>
+{% endblock %}

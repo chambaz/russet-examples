@@ -1,0 +1,25 @@
+{% extends "base" %}
+{% block meta %}{{ seo(title=from.name ~ " (" ~ from.lines|join(", ") ~ ") to " ~ to.name ~ " (" ~ to.lines|join(", ") ~ ") / Dayline",description=rows|length ~ " departures from " ~ from.name ~ " to " ~ to.name ~ " without a transfer on December 16, 2026.") }}{% endblock %}
+{% block body %}
+<div class="row"><a href="/stations/{{ a }}/">← From {{ from.name }}</a>
+{% if reverse %}<a href="/ride/{{ b }}/{{ a }}/">Reverse trip ⇄</a>{% endif %}</div>
+<h1 class="journey">{{ from.name }} <em>→</em> {{ to.name }}</h1>
+<p>Board at {{ from.name }} ({{ from.lines|join(", ") }}) · Exit at {{ to.name }} ({{ to.lines|join(", ") }})</p>
+<nav><a href="/stations/{{ b }}/">Destination station ↗</a><button hidden type="button" id="save" aria-pressed="false">Save ride</button></nav>
+<p>{{ rows|length }} direct trains. Select a departure for all stops. Times from 24:00 are on Dec 17. <a href="/handbook/times/overnight/">How to read times</a></p>
+<form id="options" hidden>
+  <label>Leave after<input name="time" type="time" value="08:00" required></label>
+  <label>Day<select name="day"><option value="0">Dec 16</option><option value="1">Dec 17 · early</option></select></label>
+  <label>Order by<select name="order"><option value="depart">Departure</option><option value="arrive">Arrival</option><option value="duration">Ride time</option></select></label>
+  <button type="reset">Reset</button>
+</form>
+<p role="status"></p>
+<table id="rides">
+  <thead><tr><th>Line</th><th>Departs</th><th>Arrives</th><th class="wide">Toward</th><th class="wide">Stops</th><th>Ride</th></tr></thead>
+  <tbody>{% for n,line,head,dep,arr,count,mins in rows %}
+<tr><td>{{ line }}</td><td><a href="/trains/{{ n }}/?to={{ b }}#s{{ a }}">{{ dep }}</a></td><td>{{ arr }}</td><td class="wide">{{ head }}</td><td class="wide">{{ count }}</td><td>{{ mins }}m</td></tr>
+  {% endfor %}</tbody>
+</table>
+<button type="button" id="more" hidden>More trains ↓</button>
+<p><small>Ride times round up to the next minute. Calendar events use New York time.</small></p>
+{% endblock %}

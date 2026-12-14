@@ -1,0 +1,11 @@
+{% extends "base" %}
+{% block meta %}{{ seo(title="Line " ~ code ~ " departures / Dayline") }}{% endblock %}
+{% block body %}
+<a href="/stations/">← All lines</a>
+<h1>Line {{ code }}</h1>
+<p>{{ stops|length }} stations served across all runs. Stops vary by train. {% if code=="7X" %}7X denotes express service.{% endif %}</p>
+<details><summary>Browse stations</summary><div class="grid">{% for id,s in stops %}<a href="/stations/{{ id }}/">{{ s.name }}</a>{% endfor %}</div></details>
+<h2>First stops by departure</h2>
+<table><thead><tr><th>Leaves</th><th>From</th><th>Toward</th></tr></thead>
+<tbody>{% for time,n,start,end in departures %}<tr><td><a href="/trains/{{ n }}/">{{ time }}</a></td><td>{{ start }}</td><td>{{ end }}</td></tr>{% endfor %}</tbody></table>
+{% endblock %}

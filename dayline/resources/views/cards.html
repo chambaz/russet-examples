@@ -1,0 +1,8 @@
+<div class="cards">{% for post in posts %}
+  {% set img=resize_image(entry=post,path=post.data.cover,width=560,height=360,mode="crop",format="jpeg",quality=82) %}
+  <a href="{{ post.permalink }}">
+    <img loading="lazy" width="{{ img.width }}" height="{{ img.height }}" src="{{ img.url }}" alt="{{ post.data.alt }}">
+    <small>{{ post.data.area }} / {{ post.data.minutes }} min</small>
+    <h3>{{ post.title }}</h3><p>{{ post.description }}</p>
+  </a>
+{% endfor %}</div>

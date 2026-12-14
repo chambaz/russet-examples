@@ -1,0 +1,6 @@
+{% extends "base" %}
+{% block body %}
+<a href="/guides/">← All walks</a>
+<h1>{{ "Interests" if taxonomy=="tags" else "Neighborhoods" }}</h1>
+<div class="grid">{% for t in terms %}<a href="{{ t.permalink }}">{{ t.name }} <span>{{ t.count }}</span></a>{% endfor %}</div>
+{% endblock %}

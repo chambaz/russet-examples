@@ -1,0 +1,12 @@
+{% extends "base" %}
+{% block meta %}{{ seo(title="Stations and lines / Dayline") }}{% endblock %}
+{% block body %}
+<h1>Stations &amp; lines</h1>
+<p>Choose a line to see its train runs or a station to explore every direct destination.</p>
+<nav class="routes">{% for line in data.lines %}<a href="/lines/{{ line.id }}/">{{ line.id }} · {{ line.name }}</a>{% endfor %}</nav>
+<label hidden id="filter-label">Filter by station name or line<input id="filter" type="search" name="station" placeholder="Try Penn Station"></label>
+<p role="status"></p>
+<div class="grid" id="directory">{% for id,s in stations %}
+<a href="/stations/{{ id }}/">{{ s.name }} <small>{{ s.lines|join(" · ") }}</small></a>
+{% endfor %}</div>
+{% endblock %}

@@ -1,0 +1,12 @@
+{% extends "base" %}
+{% block meta %}{{ seo(title="About Dayline") }}{% endblock %}
+{% block body %}
+<article><h1>About Dayline</h1>
+<p>Dayline is an independent example of a trip planner you can host as static files. It covers direct rides on the 1, 2, 3, 7 and 7 Express (7X). It does not calculate transfers, walking connections or accessible routes.</p>
+<h2>One Wednesday in New York</h2>
+<p>We used the <a href="https://www.mta.info/developers">MTA New York City Transit base GTFS feed</a> for December 16, 2026. This snapshot includes only trains assigned to that service date. It excludes trains from the previous service day, even if they arrive after midnight. It does not account for delays, cancellations or short-term changes.</p>
+<p>Station names follow the feed. Stops with different station IDs stay separate even when they share a name. Run numbers are local to this edition. The diagrams connect stop coordinates and do not show track geometry.</p>
+<p>Check <a href="https://www.mta.info/">mta.info</a> for current routes and accessible travel. Dayline is not affiliated with the MTA.</p>
+<nav><a href="/network.json">Feed version &amp; totals</a><a href="/handbook/data/downloads/">Use the CSV files</a></nav>
+<h2>How it works</h2><p>Laravel Rust and Russet publish the timetables, station directories, walks and search index. Browser code filters schedules and saves favorite rides locally. No account is needed.</p></article>
+{% endblock %}

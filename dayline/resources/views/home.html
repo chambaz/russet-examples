@@ -1,0 +1,28 @@
+{% extends "base" %}
+{% block meta %}{{ seo(title="Dayline — Direct subway rides in New York") }}{% endblock %}
+{% block body %}
+<section class="hero">
+  <div class="plan">
+    <h1>One train.<br><em>No transfers.</em></h1>
+    <p>Find a direct ride on the 1, 2, 3, 7 or 7 Express.</p>
+    <form id="planner" hidden>
+      <div class="fields">
+        <label>From<select name="start" id="start">{% for id,s,links in choices %}<option value="{{ id }}" data-to="{{ links }}" {% if id==127 %}selected{% endif %}>{{ s.name }} · {{ s.lines|join(", ") }}</option>{% endfor %}</select></label>
+        <label>To<select name="end" id="end"></select></label>
+        <button type="button" id="swap" aria-label="Swap stations">⇅</button>
+      </div>
+      <button type="submit" class="primary">Find trains <span>→</span></button>
+      <small id="hint" role="status"></small>
+    </form>
+    <noscript><a href="/stations/">Choose a departure station →</a></noscript>
+  </div>
+  {% set hero=resize_image(path="/photos/midtown.jpg",width=920,height=1000,mode="crop",format="jpeg",quality=84) %}
+  <figure><img fetchpriority="high" src="{{ hero.url }}" width="{{ hero.width }}" height="{{ hero.height }}" alt="New York street at dusk between high-rise buildings"><figcaption>01 / Manhattan</figcaption></figure>
+</section>
+<section class="picks">
+  <h2>Try a ride</h2>
+  {% for pair in data.picks %}<a href="/ride/{{ pair.from }}/{{ pair.to }}/">{{ pair.label }} ↗</a>{% endfor %}
+</section>
+<section><div class="row"><h2>Beyond the turnstile</h2><a href="/guides/">All walks →</a></div>
+{% set posts=entries("guides",limit=3) %}{% include "cards" %}</section>
+{% endblock %}

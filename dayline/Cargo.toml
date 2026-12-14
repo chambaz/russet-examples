@@ -1,0 +1,19 @@
+[package]
+name = "dayline"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.99"
+publish = false
+
+[lib]
+name = "app"
+
+[dependencies]
+russet = { git = "https://github.com/chambaz/russet.git", rev = "425a31bec5a652dd47dae4fe5b5f5a82645373b7", version = "=0.1.0-rc.2", features = ["images"] }
+laravel-rust = { version = "=0.3.0", default-features = false, features = ["minijinja"] }
+async-trait = "0.1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[profile.dev.package."*"]
+debug = 0

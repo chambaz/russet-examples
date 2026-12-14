@@ -1,0 +1,16 @@
+title = "Dayline"
+description = "Direct subway rides and neighborhood walks in New York City. A weekday schedule snapshot for the 1, 2, 3 and 7 trains."
+image = "/photos/midtown.jpg"
+
+[[links]]
+name = "Stations"
+path = "/stations/"
+[[links]]
+name = "City guides"
+path = "/guides/"
+[[links]]
+name = "Rider help"
+path = "/handbook/"
+[[links]]
+name = "Saved"
+path = "/saved/"

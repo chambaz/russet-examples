@@ -1,0 +1,9 @@
+{% extends "base" %}
+{% block body %}
+{% if term is defined %}<a href="/guides/">← All walks</a><h1>{{ term.name }}</h1>
+{% else %}<h1>{{ section.title }}</h1>{{ section.content|safe }}{% endif %}
+<nav><a href="/areas/">By neighborhood</a><a href="/tags/">By interest</a></nav>
+{% include "cards" %}
+<nav>{% if pagination.previous %}<a href="{{ pagination.previous }}">← Newer</a>{% endif %}
+{% if pagination.next %}<a href="{{ pagination.next }}">Older →</a>{% endif %}</nav>
+{% endblock %}
