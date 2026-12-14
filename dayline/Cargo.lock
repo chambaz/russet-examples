@@ -2957,8 +2957,8 @@ dependencies = [
 
 [[package]]
 name = "russet"
-version = "0.1.0-rc.3"
-source = "git+https://github.com/chambaz/russet.git?rev=896577b6daf9e62961cb2605a444c5cce9a7e365#896577b6daf9e62961cb2605a444c5cce9a7e365"
+version = "0.1.0-rc.4"
+source = "git+https://github.com/chambaz/russet.git?rev=11797d97fe9ce45c96e17a8571130a577615c428#11797d97fe9ce45c96e17a8571130a577615c428"
 dependencies = [
  "async-trait",
  "axum",

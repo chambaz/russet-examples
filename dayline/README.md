@@ -28,7 +28,7 @@ Set `APP_URL` before publishing. For example, `https://example.org/nyc` mounts t
 
 ## Verification
 
-Follow the [repository setup](../README.md#verify-both-examples) or run `npm ci` and `npm test` here with Chromium available. The suite compares all 997,716 rendered ride options and the station boards with the source calls. It checks canonical URLs, titles, search, feeds, draft isolation and failed builds. Playwright checks desktop and mobile at `/` and `/nyc/`, plus a timetable without JavaScript.
+Follow the [repository setup](../README.md#verify-the-examples) or run `npm ci` and `npm test` here with Chromium available. The suite compares all 997,716 rendered ride options and the station boards with the source calls. It checks canonical URLs, titles, search, feeds, draft isolation and failed builds. Playwright checks desktop and mobile at `/` and `/nyc/`, plus a timetable without JavaScript.
 
 `npm test -- --stress` also breaks a stop link, checks the SEO report and compares every output file from serial and concurrent builds. To inspect the phase timings separately, run `cargo run --release --locked -- russet:check --timings`. Add `--seo` to audit metadata, or use `--json` for a machine-readable report.
 

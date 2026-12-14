@@ -21,7 +21,7 @@ if args.import_csv:
             print(json.dumps([row[k] for k in fields], ensure_ascii=False), file=out)
 
 folder = Path("content/archive")
-folder.mkdir(exist_ok=True)
+folder.mkdir(parents=True, exist_ok=True)
 rows = source.read_text().splitlines()
 images = {p.stem for p in Path("public/plates").glob("*.jpg")}
 expected = set()

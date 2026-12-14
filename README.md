@@ -1,6 +1,6 @@
 # Russet examples
 
-Two standalone [Laravel Rust](https://github.com/laravel/rust-framework) applications built with [Russet](https://github.com/chambaz/russet). Each publishes a directory of static files. Both include their source data, photos, lockfiles and integration tests.
+Standalone [Laravel Rust](https://github.com/laravel/rust-framework) applications built with [Russet](https://github.com/chambaz/russet). Each includes source data, lockfiles and integration tests.
 
 <a href="sidereal/"><img src="sidereal/preview.jpg" width="49%" alt="Sidereal star atlas and sky chart"></a>
 <a href="dayline/"><img src="dayline/preview.jpg" width="49%" alt="Dayline subway planner with Times Square to South Ferry selected"></a>
@@ -12,7 +12,7 @@ Two standalone [Laravel Rust](https://github.com/laravel/rust-framework) applica
 
 ## Run an example
 
-Use Rust 1.99 or later. Both apps pin Laravel Rust 0.3.0 and Russet 0.1.0-rc.3 at commit `896577b`.
+Use Rust 1.99 or later. The apps pin Laravel Rust 0.3.0 and Russet 0.1.0-rc.4 at commit `11797d9`. For [Monochrome](monochrome/), first run `python3 scripts/archive.py` in the app directory.
 
 ```sh
 git clone https://github.com/chambaz/russet-examples.git
@@ -24,15 +24,15 @@ cargo run --release --locked -- russet:serve --port 8080
 
 Open <http://127.0.0.1:8080/>. To publish, set `APP_URL` in `.env`, rebuild and serve `_site/` at that URL. Each app supports a path prefix.
 
-## Verify both examples
+## Verify the examples
 
-GitHub Actions runs both stress suites on pull requests and pushes to `main`. To compare build phases locally, run `cargo run --release --locked -- russet:check --timings` from either app. For an audit of indexable pages, use `russet:check --seo --json`.
+GitHub Actions runs the stress suites on pull requests and pushes to `main`. To compare build phases locally, run `cargo run --release --locked -- russet:check --timings` from an app directory. For an audit of indexable pages, use `russet:check --seo --json`.
 
 From the repository root, with Python 3.10+, Node.js 22+ and Chromium:
 
 ```sh
 export CHROMIUM_PATH=/usr/bin/chromium
-for app in sidereal dayline; do
+for app in sidereal dayline monochrome; do
   (
     set -e
     cd "$app"

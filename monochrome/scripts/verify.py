@@ -8,6 +8,7 @@ import subprocess as sp
 import sys
 import tempfile
 import threading
+import xml.etree.ElementTree as ET
 
 root = Path.cwd()
 target = Path(os.getenv("CARGO_TARGET_DIR", "target")).resolve()
@@ -54,6 +55,16 @@ with tempfile.TemporaryDirectory() as tmp:
         sp.run(generate+["--stress"], check=True)
         build()
         assert Path("_site/archive/stress-49999/index.html").exists()
+        parts = ET.parse("_site/sitemap.xml").findall(".//{*}loc")
+        assert len(parts) == 2
+        urls = set()
+        for part in parts:
+            items = ET.parse(Path("_site") / part.text.split("/")[-1]).findall(".//{*}loc")
+            assert 0 < len(items) <= 50000
+            for item in items:
+                assert item.text not in urls
+                urls.add(item.text)
+        assert len(urls) == 51047
         sp.run(generate, check=True)
     build()
     assert before == digest()
