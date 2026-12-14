@@ -1,7 +1,7 @@
 # Sidereal
 
 Sidereal is a static field guide to 2,848 bright stars across 88 constellations. It
-pins Russet 0.1.0-rc.3 at Git commit `896577b` with Laravel Rust 0.3.0. The catalog,
+pins Russet 0.1.0-rc.4 at Git commit `11797d9` with Laravel Rust 0.3.0. The catalog,
 photos and articles are local. The site needs no database or runtime server.
 
 ## Preview
