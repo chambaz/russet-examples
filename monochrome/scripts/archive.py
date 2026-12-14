@@ -22,9 +22,10 @@ if args.import_csv:
 
 folder = Path("content/archive")
 folder.mkdir(parents=True, exist_ok=True)
+(folder / "_index.md").write_text("---\ntitle: Photographic archive\ndescription: Find photographs by maker, date, subject, place or medium.\n---\n")
 rows = source.read_text().splitlines()
 images = {p.stem for p in Path("public/plates").glob("*.jpg")}
-expected = set()
+expected = {folder / "_index.md"}
 for n in range(50000 if args.stress else len(rows)):
     key, title, artist, date, medium, credit, tags, city, country, year = json.loads(rows[n % len(rows)])
     slug = key if n < len(rows) else f"stress-{n}"
@@ -34,6 +35,7 @@ for n in range(50000 if args.stress else len(rows)):
                 credit=credit, number=key, date="2026-09-01")
     if key in images and slug == key:
         meta["plate"] = key
+        meta["template"] = "Plate"
     text = "---\n" + "".join(f"{k}: {json.dumps(v,ensure_ascii=False)}\n" for k,v in meta.items())
     path = folder / f"{slug}.md"
     expected.add(path)

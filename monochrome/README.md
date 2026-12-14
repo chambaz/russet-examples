@@ -1,15 +1,22 @@
 # Monochrome
 
-[Live magazine](https://monochrome.russet.site/) · Railway root `/monochrome` · health check `GET /` · verified on RC4 (`ed899eb`).
+Build the public pages with Node 24 (npm 11.10 or newer) and Rust 1.99.
+Set `APP_URL` before the export.
+The build starts one local Inertia renderer on port 13714 and stops it before
+deployment. Use `npm test -- --stress` for the full publishing checks.
+
+[Live magazine](https://monochrome.russet.site/) · Railway root `/monochrome` · health check `GET /`.
+
+Inertia connects the issue, essays, archive listings and illustrated records. Turn on Large type and follow a photographer into the archive. Records without a plate use MiniJinja. Search loads its index on demand.
 
 An issue of original photography criticism and a searchable archive of 10,000 records.
 
 ```sh
 cp .env.example .env
 python3 scripts/archive.py
-cargo run --release --locked -- russet:build
-cargo run --release --locked -- russet:serve --port 8080
 npm ci
+npm run export
+cargo run --release --locked -- russet:serve --port 8080
 CHROMIUM_PATH=/usr/bin/chromium npm test -- --stress
 ```
 
