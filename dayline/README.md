@@ -23,13 +23,14 @@ Set `APP_URL` before publishing. For example, `https://example.org/nyc` mounts t
 - `src/network.rs` loads `timetable.json` into the Laravel container. Each train contributes one ride for every ordered pair of stops it visits. The timetable uses the departure at the first stop and the arrival at the second, so it accounts for dwell time.
 - A route provider exports 115 station pages, 1,730 train runs and 6,241 direct timetables. Only the crawler discovers the 115 station CSV files. The search provider adds stations to the same index as walks and rider help.
 - `src/lib.rs` registers line pages, redirects, a custom 404, JSON, two Markdown collections, taxonomies, pagination, Atom and RSS. Templates combine TOML, JSON and YAML data with fingerprinted assets and resized public and bundled photos.
-- `src/publishing.rs` checks typed walk metadata against planned stations, verifies the CSV files in staging and writes `publication.json` before publication.
+- `src/publishing.rs` resolves the same `Network` as the providers, checks walk metadata against station IDs, verifies staged CSV files and writes `publication.json`. The tasks declare `modifies_html() = false` so Russet can reuse links from rendering.
+- Both the planner and search read `site.base_path` from the shared layout. Russet validates all search destinations and rejects duplicate URLs.
 
 ## Verification
 
 Follow the [repository setup](../README.md#verify-both-examples) or run `npm ci` and `npm test` here with Chromium available. The suite compares all 997,716 rendered ride options and the station boards with the source calls. It checks canonical URLs, titles, search, feeds, draft isolation and failed builds. Playwright checks desktop and mobile at `/` and `/nyc/`, plus a timetable without JavaScript.
 
-`npm test -- --stress` also breaks a stop link, runs `russet:check` and compares every output file from serial and concurrent builds.
+`npm test -- --stress` also breaks a stop link, checks the SEO report and compares every output file from serial and concurrent builds. To inspect the phase timings separately, run `cargo run --release --locked -- russet:check --timings`. Add `--seo` to audit metadata, or use `--json` for a machine-readable report.
 
 ## Sources
 

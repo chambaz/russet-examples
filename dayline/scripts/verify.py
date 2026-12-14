@@ -31,6 +31,7 @@ def run(action="build", *args, prefix="", workers=8, error=None):
     else:
         assert not result.returncode, output[-1200:]
         print(output.strip(), flush=True)
+    return result.stdout
 
 
 def digest():
@@ -71,6 +72,7 @@ def check_timetable(prefix):
 
 
 def inspect(prefix=""):
+    assert f'data-base-path="{prefix}/"' in (site / "index.html").read_text()
     pages = json.loads((site / ".russet-manifest.json").read_text())["pages"]
     info = json.loads((site / "publication.json").read_text())
     assert info == dict(targets=len(pages), stations=115, articles=9, rides=6241)
@@ -143,7 +145,9 @@ def verify(stress):
     walk.write_text(original)
     assert digest() == baseline
     if stress:
-        run("check")
+        report = json.loads(run("check", "--seo", "--json"))
+        assert not report["seo_warnings"], report["seo_warnings"]
+        assert report["targets"] == len(json.loads((site / ".russet-manifest.json").read_text())["pages"])
         run()
         assert digest() == baseline, "concurrent rendering changed output"
     run(prefix="/nyc")

@@ -11,6 +11,7 @@ pub struct Note {
 
 pub struct Publication(pub BuildStage);
 
+#[async_trait::async_trait]
 impl BuildTask for Publication {
     fn name(&self) -> &str {
         match self.0 {
@@ -22,7 +23,10 @@ impl BuildTask for Publication {
     fn stage(&self) -> BuildStage {
         self.0
     }
-    fn run(&self, ctx: &BuildContext<'_>) -> russet::Result<()> {
+    fn modifies_html(&self) -> bool {
+        false
+    }
+    async fn run(&self, ctx: &BuildContext<'_>) -> russet::Result<()> {
         match self.0 {
             BuildStage::BeforeRender => {
                 for page in ctx.content.entries("journal") {

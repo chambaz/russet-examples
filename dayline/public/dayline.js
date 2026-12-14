@@ -1,5 +1,5 @@
 const $ = selector => document.querySelector(selector);
-const root = $(".wordmark").href;
+const root = new URL(document.documentElement.dataset.basePath, location.origin).href;
 const statusLine = $('[role="status"]');
 const menu = $("#menu");
 menu.hidden = false;

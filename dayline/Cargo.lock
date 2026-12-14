@@ -742,6 +742,17 @@ dependencies = [
 ]
 
 [[package]]
+name = "dayline"
+version = "0.1.0"
+dependencies = [
+ "async-trait",
+ "laravel-rust",
+ "russet",
+ "serde",
+ "serde_json",
+]
+
+[[package]]
 name = "deranged"
 version = "0.5.9"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -2946,8 +2957,8 @@ dependencies = [
 
 [[package]]
 name = "russet"
-version = "0.1.0-rc.2"
-source = "git+https://github.com/chambaz/russet.git?rev=425a31bec5a652dd47dae4fe5b5f5a82645373b7#425a31bec5a652dd47dae4fe5b5f5a82645373b7"
+version = "0.1.0-rc.3"
+source = "git+https://github.com/chambaz/russet.git?rev=896577b6daf9e62961cb2605a444c5cce9a7e365#896577b6daf9e62961cb2605a444c5cce9a7e365"
 dependencies = [
  "async-trait",
  "axum",
@@ -3325,17 +3336,6 @@ name = "shlex"
 version = "2.0.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "f8fadd59c855ef2080decdef8ff161eb6661b86933c9d82e5ba29dc602a55aba"
-
-[[package]]
-name = "dayline"
-version = "0.1.0"
-dependencies = [
- "async-trait",
- "laravel-rust",
- "russet",
- "serde",
- "serde_json",
-]
 
 [[package]]
 name = "signal-hook"

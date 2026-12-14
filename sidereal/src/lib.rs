@@ -36,6 +36,7 @@ pub fn configure() -> ApplicationBuilder {
                 )
                 .search(
                     Search::new("/search.json")
+                        .unique_urls(true)
                         .provider(catalog::AtlasRoutes)
                         .collection("journal")
                         .collection("guides"),

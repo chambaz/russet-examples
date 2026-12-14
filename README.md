@@ -12,7 +12,7 @@ Two standalone [Laravel Rust](https://github.com/laravel/rust-framework) applica
 
 ## Run an example
 
-Use Rust 1.99 or later. Both apps pin Laravel Rust 0.3.0 and Russet 0.1.0-rc.2 at commit `425a31b`.
+Use Rust 1.99 or later. Both apps pin Laravel Rust 0.3.0 and Russet 0.1.0-rc.3 at commit `896577b`.
 
 ```sh
 git clone https://github.com/chambaz/russet-examples.git
@@ -25,6 +25,8 @@ cargo run --release --locked -- russet:serve --port 8080
 Open <http://127.0.0.1:8080/>. To publish, set `APP_URL` in `.env`, rebuild and serve `_site/` at that URL. Each app supports a path prefix.
 
 ## Verify both examples
+
+GitHub Actions runs both stress suites on pull requests and pushes to `main`. To compare build phases locally, run `cargo run --release --locked -- russet:check --timings` from either app. For an audit of indexable pages, use `russet:check --seo --json`.
 
 From the repository root, with Python 3.10+, Node.js 22+ and Chromium:
 
