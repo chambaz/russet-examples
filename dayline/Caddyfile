@@ -4,6 +4,9 @@
 }
 
 :{$PORT:8080} {
+	@legacy host dayline-production-2fcabe5a.up.railway.app
+	redir @legacy https://dayline.russet.site{uri} 308
+
 	root * /srv
 	encode zstd gzip
 	file_server {

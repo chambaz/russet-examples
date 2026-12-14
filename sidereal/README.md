@@ -1,6 +1,6 @@
 # Sidereal
 
-[Live atlas](https://sidereal-production-9224f69d.up.railway.app/) · Railway root `/sidereal` · health check `GET /` · verified on RC4 (`ed899eb`).
+[Live atlas](https://sidereal.russet.site/) · Railway root `/sidereal` · health check `GET /` · verified on RC4 (`ed899eb`).
 
 Sidereal is a static field guide to 2,848 bright stars across 88 constellations. It
 pins Russet 0.1.0-rc.4 at Git commit `11797d9` with Laravel Rust 0.3.0. The catalog,

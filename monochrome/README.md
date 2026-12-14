@@ -1,6 +1,6 @@
 # Monochrome
 
-[Live magazine](https://monochrome-production-3c3cda12.up.railway.app/) · Railway root `/monochrome` · health check `GET /` · verified on RC4 (`ed899eb`).
+[Live magazine](https://monochrome.russet.site/) · Railway root `/monochrome` · health check `GET /` · verified on RC4 (`ed899eb`).
 
 An issue of original photography criticism and a searchable archive of 10,000 records.
 

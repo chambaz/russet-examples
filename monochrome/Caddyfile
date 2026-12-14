@@ -4,6 +4,9 @@
 }
 
 :{$PORT:8080} {
+	@legacy host monochrome-production-3c3cda12.up.railway.app
+	redir @legacy https://monochrome.russet.site{uri} 308
+
 	root * /srv
 	encode zstd gzip
 	file_server {

@@ -55,9 +55,27 @@ async fn serve() -> Result<(), Box<dyn std::error::Error>> {
             "/.russet-manifest.json",
             axum::routing::get(|| async { axum::http::StatusCode::NOT_FOUND }),
         )
-        .fallback_service(files);
+        .fallback_service(files)
+        .layer(middleware::from_fn(redirect_legacy));
     let port = std::env::var("PORT").unwrap_or_else(|_| "8080".into());
     let listener = tokio::net::TcpListener::bind(format!("0.0.0.0:{port}")).await?;
     axum::serve(listener, router).await?;
     Ok(())
+}
+
+async fn redirect_legacy(
+    request: axum::extract::Request,
+    next: axum::middleware::Next,
+) -> axum::response::Response {
+    use axum::response::{IntoResponse, Redirect};
+    if request.method().is_safe()
+        && request
+            .headers()
+            .get(axum::http::header::HOST)
+            .is_some_and(|host| host == "mise-production-8f13634b.up.railway.app")
+    {
+        let path = request.uri().path_and_query().map_or("/", |p| p.as_str());
+        return Redirect::permanent(&format!("https://mise.russet.site{path}")).into_response();
+    }
+    next.run(request).await
 }

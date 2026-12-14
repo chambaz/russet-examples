@@ -1,6 +1,6 @@
 # Dayline
 
-[Live planner](https://dayline-production-2fcabe5a.up.railway.app/) · Railway root `/dayline` · health check `GET /` · verified on RC4 (`ed899eb`).
+[Live planner](https://dayline.russet.site/) · Railway root `/dayline` · health check `GET /` · verified on RC4 (`ed899eb`).
 
 Dayline is a direct-ride planner for the New York City subway. It uses the MTA base timetable for **Wednesday, December 16, 2026**, on the 1, 2, 3, 7 and 7 Express (7X). It has no live updates, transfer routing or short-term service changes.
 

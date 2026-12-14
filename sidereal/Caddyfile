@@ -4,6 +4,9 @@
 }
 
 :{$PORT:8080} {
+	@legacy host sidereal-production-9224f69d.up.railway.app
+	redir @legacy https://sidereal.russet.site{uri} 308
+
 	root * /srv
 	encode zstd gzip
 	file_server {
