@@ -7,7 +7,7 @@ author: mira
 cover: /photos/orion.jpg
 alt: Pink clouds of the Orion Nebula against a dark sky
 tags: [Observing, Star hopping]
-level: [Beginner]
+level: Beginner
 ---
 The belt looks almost too straight to be real. Find the three evenly spaced points near the middle of [Orion](/atlas/Ori/), then ignore the rest of the hunter for a minute.
 

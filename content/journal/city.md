@@ -6,7 +6,7 @@ author: mira
 cover: /photos/earth.jpg
 alt: City lights across Earth at night
 tags: [Observing, Light pollution]
-level: [Beginner]
+level: Beginner
 ---
 I used to walk toward the darkest patch of pavement. The better test was to look up and count how many lamps I could see directly.
 

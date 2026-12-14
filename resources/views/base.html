@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   {% block meta %}{{ seo() }}{% endblock %}
   <link rel="stylesheet" href="{{ asset_url('site.css', fingerprint=true) }}">
-  {% if collection is defined and collection=="guides" %}<link rel="stylesheet" href="/giallo-dark.css">{% endif %}
+  {% if current.collection=="guides" %}<link rel="stylesheet" href="/giallo-dark.css">{% endif %}
   <script defer src="{{ asset_url('site.js', fingerprint=true) }}"></script>
 </head>
 <body>

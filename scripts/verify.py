@@ -74,7 +74,13 @@ def inspect(folder, prefix="", drafts=False):
                          if p["canonical_path"].endswith("/") and not p.get("redirect")
                          and not p.get("noindex")}
     search = json.loads(read("search.json"))
-    assert len(search) == 13 and all(s["url"].startswith(prefix + "/") for s in search)
+    assert len(search) == 2949 and all(s["url"].startswith(prefix + "/") for s in search)
+    assert len({s["url"] for s in search}) == len(search)
+    assert {s["url"] for s in search} == {prefix + p["canonical_path"] for p in pages
+        if (p["source"] == "programmatic" or p["source"].startswith("markdown:")) and not p.get("noindex")}
+    assert not (folder / "tags/unpublished").exists()
+    assert "Page 2" in read("journal/page/2/index.html")
+    assert "Page 2" in read("tags/observing/page/2/index.html")
     assert origin + prefix + "/sitemap.xml" in read("robots.txt")
     assert prefix + "/site.css?v=" in read("index.html")
     assert "rs-" in read("guides/charts/coordinates/index.html")
@@ -86,11 +92,7 @@ def browser(prefix=""):
         sock.bind(("127.0.0.1", 0))
         port = sock.getsockname()[1]
     command = [binary, "russet:serve", "--port", str(port)]
-    if prefix:
-        Path("web").mkdir()
-        Path("web/field").symlink_to(Path("_site").resolve())
-        command = ["python3", "-m", "http.server", str(port), "--bind", "127.0.0.1", "-d", "web"]
-    server = subprocess.Popen(command, stderr=subprocess.DEVNULL)
+    server = subprocess.Popen(command, env=dict(os.environ, APP_URL=origin + prefix))
     try:
         deadline = time.monotonic() + 10
         while True:
@@ -118,7 +120,7 @@ def bulk(site, baseline):
             f"---\ntitle: Observation {i}\ndescription: Archive record {i}.\n---\n"
             f"## Chart {month}\n\n[View the sky](/sky/{month}/)\n")
     run("build")
-    assert len(json.loads((site / "search.json").read_text())) == 10013
+    assert len(json.loads((site / "search.json").read_text())) == 12949
     assert len(list((site / "guides/archive").glob("*/index.html"))) == 10000
     shutil.rmtree(directory)
     run("build")
@@ -143,12 +145,24 @@ def verify(stress):
     assert "/download/Ori.csv" in listing and "/stars/32349/" in listing
     assert digest(site) == baseline
     run("build", "--drafts")
-    inspect(Path("_site-drafts"), drafts=True)
+    preview = Path("_site-drafts")
+    inspect(preview, drafts=True)
+    # Cross the next pagination boundary without changing public metadata.
+    draft = Path("content/journal/draft.md").read_text()
+    scheduled = draft.replace("draft: true", "").replace("2026-12-12", "2099-12-12")
+    for i in range(3):
+        Path(f"content/journal/future-{i}.md").write_text(scheduled)
+    run("build", "--drafts")
+    assert "noindex" in (preview / "journal/page/4/index.html").read_text()
+    assert not (preview / "tags/unpublished").exists()
+    for file in ("search.json", "sitemap.xml", "atom.xml", "rss.xml"):
+        assert (site / file).read_bytes() == (preview / file).read_bytes(), file
+    assert digest(site) == baseline
     note = Path("content/journal/winter.md")
     text = note.read_text()
     for change, message in [
         (text.replace("author: mira", "author: unknown"), "known author"),
-        (text.replace("level: [Beginner]", "level: 4"), "level"),
+        (text.replace("level: Beginner", "level: 4"), "level"),
         (text + "\n[Broken link](/about/#absent)\n", "absent"),
     ]:
         note.write_text(change)

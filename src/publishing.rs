@@ -6,7 +6,7 @@ pub struct Note {
     author: String,
     cover: String,
     alt: String,
-    level: Vec<String>,
+    level: String,
 }
 
 pub struct Publication(pub BuildStage);

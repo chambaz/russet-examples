@@ -6,7 +6,7 @@ author: mira
 cover: /photos/bubble.jpg
 alt: A blue shell of gas surrounded by rust-colored clouds
 tags: [Observing, Deep sky]
-level: [Intermediate]
+level: Intermediate
 ---
 Color photographs set a difficult expectation. Through a small instrument, the first sign of a nebula is often a patch where the sky looks a little less black.
 

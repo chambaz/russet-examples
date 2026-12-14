@@ -6,7 +6,7 @@ author: leo
 cover: /photos/ridge.jpg
 alt: Stars above a snowy peak
 tags: [Photography, Observing]
-level: [Intermediate]
+level: Intermediate
 ---
 Point a fixed camera toward the celestial equator. Make exposures of one, two, four and eight seconds. Keep the lens and focus fixed. Inspect the center of each image at the same magnification.
 

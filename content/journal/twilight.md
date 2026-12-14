@@ -6,7 +6,7 @@ author: leo
 cover: /photos/horizon.jpg
 alt: Violet sky over a dark horizon
 tags: [Photography, Twilight]
-level: [Beginner]
+level: Beginner
 ---
 Turn your back to the sunset. On a clear evening, a blue-gray band rises from the eastern horizon. A pink strip often sits above it. The dark band is Earth's shadow; the pink is sunlight scattered back toward you.
 

@@ -6,7 +6,7 @@ author: mira
 cover: /photos/field.jpg
 alt: A dense field of faint stars
 tags: [Observing, Light pollution]
-level: [Intermediate]
+level: Intermediate
 ---
 Choose a triangle of bright stars and draw every point you can see inside it. Avoid checking the atlas until you finish. Knowing where to look makes a faint point much easier to convince yourself you saw.
 

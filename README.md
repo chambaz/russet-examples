@@ -1,7 +1,7 @@
 # Sidereal
 
 Sidereal is a static field guide to 2,848 bright stars across 88 constellations. It
-uses the published `russet = "=0.1.0-rc.1"` with Laravel Rust 0.3.0. The catalog,
+pins Russet 0.1.0-rc.2 at Git commit `425a31b` with Laravel Rust 0.3.0. The catalog,
 photos and articles are local. The site needs no database or runtime server.
 
 ## Preview
@@ -34,7 +34,8 @@ Use `russet:build --drafts` and `russet:serve --drafts` for a separate
   two paginated taxonomies, Atom and RSS. Guides use nested paths, TOML and
   YAML, tables, heading links and highlighted code.
 - Templates use JSON, TOML and YAML site data, SEO tags and fingerprinted
-  assets. Browser search combines Russet’s article index with the catalog.
+  assets. A search provider adds stars and constellations to Russet’s Markdown
+  index. The browser loads one JSON file with 2,949 documents.
 - `src/publishing.rs` checks bylines before rendering, checks chart coverage
   after rendering and writes `inventory.json` before publication.
 

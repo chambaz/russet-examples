@@ -51,10 +51,9 @@ try {
     await page.getByText("Older →").click();
     await check("Journal");
     assert(page.url().endsWith("/journal/page/2/"));
-    if (new URL(baseURL).pathname === "/") {
-      assert.equal((await page.goto("missing/")).status(), 404);
-      await check("Page not found");
-    }
+    assert.equal((await page.goto("missing/")).status(), 404);
+    await check("Page not found");
+    assert.match(await page.locator('meta[name="robots"]').getAttribute("content"), /noindex/);
     await page.close();
   }
   assert.deepEqual(errors, []);

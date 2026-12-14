@@ -6,7 +6,7 @@ author: leo
 cover: /photos/ridge.jpg
 alt: Snowy mountain ridge under the Milky Way
 tags: [Photography, Mountains]
-level: [Intermediate]
+level: Intermediate
 ---
 A lens can turn past infinity. On a cold night the engraved mark is only a starting point.
 

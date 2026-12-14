@@ -42,6 +42,29 @@ impl Catalog {
 pub struct AtlasRoutes;
 
 #[async_trait::async_trait]
+impl russet::SearchProvider for AtlasRoutes {
+    async fn documents(&self) -> laravel::Result<Vec<russet::SearchDocument>> {
+        use russet::SearchDocument;
+        let sky = laravel::resolve::<Catalog>().await?;
+        let groups = sky.groups.iter().map(|(code, name)| {
+            let mut doc = SearchDocument::new("constellations", format!("/atlas/{code}"), name);
+            doc.tags.push(code.clone());
+            doc
+        });
+        let stars = sky.stars.iter().map(|star| {
+            let mut doc = SearchDocument::new(
+                "stars",
+                format!("/stars/{}", star.hip),
+                format!("{} · {}", star.name, sky.groups[&star.con]),
+            );
+            doc.content = format!("HIP {}", star.hip);
+            doc
+        });
+        Ok(groups.chain(stars).collect())
+    }
+}
+
+#[async_trait::async_trait]
 impl RouteProvider for AtlasRoutes {
     async fn paths(&self, app: &Application) -> russet::Result<Vec<String>> {
         let sky = app.resolve::<Catalog>().await;

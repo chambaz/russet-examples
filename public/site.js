@@ -48,12 +48,9 @@ async function search() {
   }
   status.textContent = "Loading the index…";
   try {
-    const [articles, {groups, stars}] = await Promise.all([load("search.json"), load("catalog.json")]);
-    const index = [
-      ...Object.entries(groups).map(([code, name]) => [name, `atlas/${code}/`, code]),
-      ...stars.map(s => [`${s.name} · ${groups[s.con]}`, `stars/${s.hip}/`, `HIP ${s.hip}`]),
-      ...articles.map(a => [a.title, a.url, a.content + " " + a.tags.join(" ")]),
-    ].map(([title, url, text]) => ({title, url, text: `${title} ${text}`.toLowerCase()}));
+    const index = (await load("search.json")).map(({title, url, content, tags}) => ({
+      title, url, text: `${title} ${content} ${tags.join(" ")}`.toLowerCase()
+    }));
     query.oninput = () => {
       const value = query.value.trim().toLowerCase();
       const matches = value ? index.filter(item => item.text.includes(value)) : [];

@@ -9,7 +9,7 @@ publish = false
 name = "app"
 
 [dependencies]
-russet = { version = "=0.1.0-rc.1", features = ["images"] }
+russet = { git = "https://github.com/chambaz/russet.git", rev = "425a31bec5a652dd47dae4fe5b5f5a82645373b7", version = "=0.1.0-rc.2", features = ["images"] }
 laravel-rust = { version = "=0.3.0", default-features = false, features = ["minijinja"] }
 async-trait = "0.1"
 serde = { version = "1", features = ["derive"] }

@@ -6,7 +6,7 @@ author: mira
 cover: /photos/silhouette.jpg
 alt: A lone observer beneath the Milky Way
 tags: [Observing, Star hopping]
-level: [Beginner]
+level: Beginner
 ---
 The Summer Triangle is big enough to miss when you look through binoculars. Set them down. Find [Vega](/stars/91262/), then look for [Deneb](/stars/102098/) at the tail of the Swan.
 
