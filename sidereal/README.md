@@ -1,7 +1,7 @@
 # Sidereal
 
 Sidereal is a static field guide to 2,848 bright stars across 88 constellations. It
-pins Russet 0.1.0-rc.2 at Git commit `425a31b` with Laravel Rust 0.3.0. The catalog,
+pins Russet 0.1.0-rc.3 at Git commit `896577b` with Laravel Rust 0.3.0. The catalog,
 photos and articles are local. The site needs no database or runtime server.
 
 ## Preview
@@ -35,9 +35,11 @@ Use `russet:build --drafts` and `russet:serve --drafts` for a separate
   YAML, tables, heading links and highlighted code.
 - Templates use JSON, TOML and YAML site data, SEO tags and fingerprinted
   assets. A search provider adds stars and constellations to Russet’s Markdown
-  index. The browser loads one JSON file with 2,949 documents.
+  index. Russet checks destinations and rejects duplicate URLs. The browser
+  uses `site.base_path` to load one JSON file with 2,949 documents.
 - `src/publishing.rs` checks bylines before rendering, checks chart coverage
-  after rendering and writes `inventory.json` before publication.
+  after rendering and writes `inventory.json` before publication. The tasks
+  declare that they never modify HTML so Russet can reuse rendered links.
 
 ## Reproduce the checks
 
@@ -55,7 +57,7 @@ CHROMIUM_PATH=/usr/bin/chromium npm test -- --stress
 
 The suite builds a release binary and runs it in a temporary copy of the site.
 It compares every file at render concurrency 1 and 8, checks the manifest,
-catalog, feeds, sitemap and search, and drives Chromium at two viewport sizes
+catalog, feeds, sitemap, SEO report and search, and drives Chromium at two viewport sizes
 on both `/` and `/field/`. It also checks that draft previews, invalid metadata,
 an unknown author and a broken fragment leave the production build intact.
 

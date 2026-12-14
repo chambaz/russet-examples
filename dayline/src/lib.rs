@@ -32,7 +32,11 @@ pub fn configure() -> ApplicationBuilder {
                         .title_separator(" / ")
                         .image_alt("A Manhattan street at dusk"),
                 )
-                .search(Search::new("/search.json").provider(network::Routes))
+                .search(
+                    Search::new("/search.json")
+                        .unique_urls(true)
+                        .provider(network::Routes),
+                )
                 .collection(
                     MarkdownCollection::new("guides")
                         .index("/guides/", "guides")

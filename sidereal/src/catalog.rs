@@ -66,8 +66,8 @@ impl russet::SearchProvider for AtlasRoutes {
 
 #[async_trait::async_trait]
 impl RouteProvider for AtlasRoutes {
-    async fn paths(&self, app: &Application) -> russet::Result<Vec<String>> {
-        let sky = app.resolve::<Catalog>().await;
+    async fn paths(&self, _: &Application) -> russet::Result<Vec<String>> {
+        let sky = laravel::resolve::<Catalog>().await?;
         Ok(sky
             .stars
             .iter()

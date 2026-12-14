@@ -30,7 +30,7 @@ def run(command, *args, prefix="", workers=8, error=None):
         assert not result.returncode, output[-1500:]
         if command != "list":
             print(output.strip(), flush=True)
-    return output
+    return result.stdout
 
 
 def digest(folder):
@@ -83,6 +83,7 @@ def inspect(folder, prefix="", drafts=False):
     assert "Page 2" in read("tags/observing/page/2/index.html")
     assert origin + prefix + "/sitemap.xml" in read("robots.txt")
     assert prefix + "/site.css?v=" in read("index.html")
+    assert f'data-base-path="{prefix}/"' in read("index.html")
     assert "rs-" in read("guides/charts/coordinates/index.html")
     assert prefix + "/journal/lunar-shadow/media/terminator.jpg" in read("journal/lunar-shadow/index.html")
 
@@ -140,7 +141,9 @@ def verify(stress):
     if stress:
         bulk(site, baseline)
     browser()
-    run("check")
+    report = json.loads(run("check", "--seo", "--json"))
+    assert not report["seo_warnings"], report["seo_warnings"]
+    assert report["targets"] == json.loads((site / "inventory.json").read_text())["targets"]
     listing = run("list")
     assert "/download/Ori.csv" in listing and "/stars/32349/" in listing
     assert digest(site) == baseline

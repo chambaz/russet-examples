@@ -40,7 +40,7 @@ if (latitude) {
 async function search() {
   const status = document.querySelector("[role=status]");
   const results = document.querySelector("#results");
-  const base = document.querySelector(".brand").href;
+  const base = new URL(document.documentElement.dataset.basePath, location.origin);
   async function load(file) {
     const response = await fetch(new URL(file, base));
     if (!response.ok) throw new Error(file);

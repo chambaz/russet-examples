@@ -88,6 +88,18 @@ impl Network {
         net
     }
 
+    pub(crate) fn station_ids(&self) -> impl ExactSizeIterator<Item = Id> + '_ {
+        self.stations.keys().copied()
+    }
+
+    pub(crate) fn has_station(&self, id: Id) -> bool {
+        self.stations.contains_key(&id)
+    }
+
+    pub(crate) fn pair_count(&self) -> usize {
+        self.rides.len()
+    }
+
     fn destinations(&self, from: Id) -> impl Iterator<Item = Id> + '_ {
         self.rides
             .range((from, 0)..=(from, Id::MAX))
@@ -105,8 +117,8 @@ pub struct Routes;
 
 #[async_trait::async_trait]
 impl RouteProvider for Routes {
-    async fn paths(&self, app: &Application) -> russet::Result<Vec<String>> {
-        let net = app.resolve::<Network>().await;
+    async fn paths(&self, _: &Application) -> russet::Result<Vec<String>> {
+        let net = laravel::resolve::<Network>().await?;
         Ok(net
             .stations
             .keys()
