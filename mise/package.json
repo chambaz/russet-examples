@@ -1,0 +1,9 @@
+{
+  "private": true,
+  "scripts": {
+    "test": "python3 scripts/verify.py"
+  },
+  "devDependencies": {
+    "playwright": "^1.66.0"
+  }
+}

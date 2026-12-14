@@ -1,0 +1,7 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+{% block meta %}{{ seo() }}{% endblock %}
+<link rel="stylesheet" href="/cook.css"><script defer src="/cook.js"></script></head>
+<body><header><a class="logo" href="/">Mise</a><nav><a href="/">Recipes</a> <a class="button" href="/kitchen">My kitchen</a></nav></header>
+<main>{% block body %}{% endblock %}</main>
+<footer>Recipes for two · <a href="/recipes.xml">Recipe feed</a></footer></body></html>

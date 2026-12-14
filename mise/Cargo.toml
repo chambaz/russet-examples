@@ -1,0 +1,24 @@
+[package]
+name = "mise"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.99"
+publish = false
+
+[lib]
+name = "app"
+
+[dependencies]
+russet = { git = "https://github.com/chambaz/russet.git", rev = "11797d97fe9ce45c96e17a8571130a577615c428", version = "=0.1.0-rc.4", features = ["images"] }
+laravel-rust = { version = "=0.3.0", default-features = false, features = ["minijinja"] }
+axum = "0.8"
+tokio = { version = "1", features = ["full"] }
+tower-http = { version = "0.6", features = ["fs"] }
+sqlx = { version = "0.8", default-features = false, features = ["runtime-tokio","postgres","json"] }
+uuid = { version = "1", features = ["v4"] }
+sha2 = "0.10"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[profile.dev.package."*"]
+debug = 0
