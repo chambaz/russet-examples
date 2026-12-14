@@ -4,6 +4,8 @@
 {% if page.data.plate is defined %}<img src="/plates/{{ page.data.plate }}.jpg" alt="{{ page.title }}">{% endif %}
 <article><p>{{ page.description }}</p>
 <a href="/archive/?q={{ page.data.maker|urlencode }}">More by {{ page.data.maker }}</a>
-<p>{{ page.data.place }} {{ page.data.subject }}</p><p>{{ page.data.credit }}</p>
+<p><a href="/archive/?q={{ page.data.year|urlencode }}">{{ page.data.year }}</a>
+{% if page.data.place %} · <a href="/archive/?q={{ page.data.place|urlencode }}">{{ page.data.place }}</a>{% endif %}
+{% if page.data.subject %} · {{ page.data.subject }}{% endif %}</p><p>{{ page.data.credit }}</p>
 <a href="https://www.metmuseum.org/art/collection/search/{{ page.data.number }}">Original record at The Met ↗</a></article>
 {% endblock %}
