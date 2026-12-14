@@ -1,4 +1,8 @@
 use laravel::{Application, container::Inject, prelude::*, view::View};
+use laravel::{
+    head::{Head, Robots},
+    inertia::{self, Page, props},
+};
 use russet::{RouteProvider, SearchDocument, SearchProvider};
 use serde::{Deserialize, Serialize};
 use std::collections::{BTreeMap, BTreeSet};
@@ -168,14 +172,44 @@ pub async fn directory(net: Inject<Network>) -> View {
     view("directory", data! {stations=>net.directory()})
 }
 
-pub async fn station(Params(id): Params<Id>, net: Inject<Network>) -> laravel::Result<View> {
+fn label(station: &Station) -> String {
+    format!(
+        "{} ({})",
+        station.name,
+        station.lines.iter().cloned().collect::<Vec<_>>().join(", ")
+    )
+}
+
+fn metadata(path: &str, title: String, description: String) {
+    let root = laravel::config().app.url.trim_end_matches('/').to_owned();
+    laravel::head::merge(
+        Head::new()
+            .title(format!("{title} / Dayline"))
+            .description(description)
+            .canonical_url(format!("{root}{path}")),
+    );
+}
+
+pub async fn station(Params(id): Params<Id>, net: Inject<Network>) -> laravel::Result<Page> {
     let station = net.stations.get(&id).ok_or_else(|| laravel::abort(404))?;
     let mut destinations: Vec<_> = net
         .destinations(id)
         .map(|to| (to, &net.stations[&to]))
         .collect();
     destinations.sort_by_key(|(_, s)| &s.name);
-    Ok(view("station", data! {station,id,destinations}))
+    metadata(
+        &format!("/stations/{id}/"),
+        label(station),
+        format!(
+            "Explore {} direct destinations from {} and download the departure board.",
+            destinations.len(),
+            station.name
+        ),
+    );
+    Ok(inertia::render(
+        "Station",
+        props! {station => serde_json::json!(station), id => id, destinations => serde_json::json!(destinations)},
+    ))
 }
 
 // A service-day hour can exceed 23. Keep the date boundary visible in CSV and HTML.
@@ -209,7 +243,7 @@ pub async fn departures(
     Ok(([("content-type", "text/csv; charset=utf-8")], csv).into_response())
 }
 
-pub async fn ride(Params((a, b)): Params<(Id, Id)>, net: Inject<Network>) -> laravel::Result<View> {
+pub async fn ride(Params((a, b)): Params<(Id, Id)>, net: Inject<Network>) -> laravel::Result<Page> {
     let rides = net.rides.get(&(a, b)).ok_or_else(|| laravel::abort(404))?;
     let rows: Vec<_> = rides
         .iter()
@@ -226,13 +260,26 @@ pub async fn ride(Params((a, b)): Params<(Id, Id)>, net: Inject<Network>) -> lar
             )
         })
         .collect();
-    Ok(view(
-        "ride",
-        data! {a,b,from=>&net.stations[&a],to=>&net.stations[&b],rows,reverse=>net.rides.contains_key(&(b,a))},
+    let from = &net.stations[&a];
+    let to = &net.stations[&b];
+    metadata(
+        &format!("/ride/{a}/{b}/"),
+        format!("{} to {}", label(from), label(to)),
+        format!(
+            "{} departures from {} to {} without a transfer on December 16, 2026.",
+            rows.len(),
+            from.name,
+            to.name
+        ),
+    );
+    Ok(inertia::render(
+        "Ride",
+        props! {a => a, b => b, from => serde_json::json!(from),
+        to => serde_json::json!(to), rows => serde_json::json!(rows), reverse => net.rides.contains_key(&(b,a))},
     ))
 }
 
-pub async fn train(Params(n): Params<usize>, net: Inject<Network>) -> laravel::Result<View> {
+pub async fn train(Params(n): Params<usize>, net: Inject<Network>) -> laravel::Result<Page> {
     let train = n
         .checked_sub(1)
         .and_then(|i| net.trains.get(i))
@@ -245,9 +292,14 @@ pub async fn train(Params(n): Params<usize>, net: Inject<Network>) -> laravel::R
             (id, &s.name, clock(arr), clock(dep), s.lat, s.lon)
         })
         .collect();
-    Ok(view(
-        "train",
-        data! {n,calls,line=>&train.line,toward=>&train.toward},
+    laravel::head::merge(
+        Head::new()
+            .title(format!("Train {n} to {} / Dayline", train.toward))
+            .robots(Robots::NoIndex),
+    );
+    Ok(inertia::render(
+        "Train",
+        props! {n => n, calls => serde_json::json!(calls), line => train.line.clone(), toward => train.toward.clone()},
     ))
 }
 

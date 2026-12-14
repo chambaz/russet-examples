@@ -6,3 +6,7 @@ _site*/
 .env
 test-results/
 __pycache__/
+
+bootstrap/ssr/
+public/hot
+public/build/

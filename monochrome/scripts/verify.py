@@ -32,7 +32,7 @@ class Quiet(http.server.SimpleHTTPRequestHandler):
 
 with tempfile.TemporaryDirectory() as tmp:
     os.chdir(tmp)
-    for folder in ["public","resources","content/issue","source"]:
+    for folder in ["public","resources","content/issue","source","bootstrap/ssr"]:
         shutil.copytree(root/folder, folder)
     shutil.copy(root/".env.example", ".env")
     generate = [sys.executable, root/"scripts/archive.py"]
@@ -40,6 +40,9 @@ with tempfile.TemporaryDirectory() as tmp:
     build()
     before = digest()
     assert len(json.loads(Path("_site/search.json").read_text())) == 10003
+    illustrated = {p.stem for p in Path("public/plates").glob("*.jpg")}
+    sidecars = Path("_site/_russet/inertia/archive")
+    assert {p.parent.name for p in sidecars.glob("*/index.json")} == illustrated
     assert "<item>" in Path("_site/archive.xml").read_text()
     report = json.loads(sp.check_output([binary,"russet:check","--seo","--json"]))
     assert not report["seo_warnings"] and not report["broken_links"]

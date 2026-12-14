@@ -1,6 +1,13 @@
 # Dayline
 
-[Live planner](https://dayline.russet.site/) · Railway root `/dayline` · health check `GET /` · verified on RC4 (`ed899eb`).
+Build the public pages with Node 24 (npm 11.10 or newer) and Rust 1.99.
+Set `APP_URL` before the export.
+The build starts one local Inertia renderer on port 13714 and stops it before
+deployment. Use `npm test -- --stress` for the full publishing checks.
+
+[Live planner](https://dayline.russet.site/) · Railway root `/dayline` · health check `GET /`.
+
+Station, timetable and train pages use Inertia. The timetable keeps the departure time and sort order when you visit a run and go back. The initial HTML contains all departures.
 
 Dayline is a direct-ride planner for the New York City subway. It uses the MTA base timetable for **Wednesday, December 16, 2026**, on the 1, 2, 3, 7 and 7 Express (7X). It has no live updates, transfer routing or short-term service changes.
 
@@ -10,7 +17,8 @@ From `dayline/`, with Rust 1.99 or later:
 
 ```sh
 cp .env.example .env
-cargo run --release --locked -- russet:build
+npm ci
+npm run export
 cargo run --release --locked -- russet:serve --port 8080
 ```
 
@@ -18,7 +26,7 @@ Try [Grand Central to Flushing](http://127.0.0.1:8080/ride/723/701/). Sort by ar
 
 Use [Stations](http://127.0.0.1:8080/stations/) to browse without JavaScript. Every timetable contains the full list of departures in HTML. Filtering, saved rides, stop diagrams, calendar downloads and search run in the browser.
 
-Set `APP_URL` before publishing. For example, `https://example.org/nyc` mounts the contents of `_site/` at `/nyc/`. Use `russet:build --drafts` and `russet:serve --drafts` for a separate preview.
+Set `APP_URL` before publishing. For example, `https://example.org/nyc` mounts the contents of `_site/` at `/nyc/`. Use `npm run render -- cargo run --release --locked -- russet:build --drafts` and `russet:serve --drafts` for a separate preview.
 
 ## How the site fits together
 
@@ -32,7 +40,7 @@ Set `APP_URL` before publishing. For example, `https://example.org/nyc` mounts t
 
 Follow the [repository setup](../README.md#verify-the-examples) or run `npm ci` and `npm test` here with Chromium available. The suite compares all 997,716 rendered ride options and the station boards with the source calls. It checks canonical URLs, titles, search, feeds, draft isolation and failed builds. Playwright checks desktop and mobile at `/` and `/nyc/`, plus a timetable without JavaScript.
 
-`npm test -- --stress` also breaks a stop link, checks the SEO report and compares every output file from serial and concurrent builds. To inspect the phase timings separately, run `cargo run --release --locked -- russet:check --timings`. Add `--seo` to audit metadata, or use `--json` for a machine-readable report.
+`npm test -- --stress` also breaks a stop link, checks the SEO report and compares every output file from serial and concurrent builds. To inspect the phase timings separately, run `npm run render -- cargo run --release --locked -- russet:check --timings`. Add `--seo` to audit metadata, or use `--json` for a machine-readable report.
 
 ## Sources
 

@@ -14,6 +14,8 @@ h1,h2 {font-size:clamp(2.6rem,6vw,6rem);margin:.4em 0}
 section {display:grid;grid-template-columns:1.6fr 1fr;align-items:center;gap:5vw;margin-bottom:5rem}
 section p,article {font-size:clamp(19px,1.6vw,24px)}
 article {max-width:58ch;margin:3rem auto}
+main.large {font-size:125%}
+main.large article {font-size:clamp(24px,2vw,30px)}
 article h2 {font-size:2em}
 .row {display:grid;grid-template-columns:1fr 4fr 1.5fr;border-top:1px solid;padding:1.5rem 0}
 strong {font-size:clamp(23px,3vw,44px)}

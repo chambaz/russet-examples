@@ -11,6 +11,14 @@ use russet::{
 
 pub fn configure() -> ApplicationBuilder {
     Application::configure()
+        .with_middleware(|middleware, _| {
+            middleware.web(|web| {
+                web.append(laravel::inertia::middleware(PublicPages));
+            });
+        })
+        .with_head(|head, _| {
+            head.defaults(laravel::head::Head::new().title_template("%s"));
+        })
         .with_providers(|p| {
             p.add(RussetServiceProvider);
         })
@@ -19,6 +27,7 @@ pub fn configure() -> ApplicationBuilder {
         })
         .with_config(|c, env| {
             c.section_mut::<RussetConfig>()
+                .inertia(true)
                 .export_routes(true)
                 .route("/404.html")
                 .routes_from("/sky/{slug}", (1..=12).map(|m| m.to_string()))
@@ -73,11 +82,13 @@ pub fn configure() -> ApplicationBuilder {
                 .build_task(Publication(BuildStage::BeforePublish));
         })
         .with_routing(|r, _| {
+            r.web(|r| {
+                r.get("/atlas/{code}", catalog::group);
+                r.get("/stars/{id}", catalog::star);
+            });
             r.routes(|r| {
                 r.get("/", sky::home);
                 r.get("/atlas", catalog::atlas);
-                r.get("/atlas/{code}", catalog::group);
-                r.get("/stars/{id}", catalog::star);
                 r.get("/download/{file}", catalog::download);
                 r.get("/catalog.json", catalog::catalog);
                 r.get("/sky/{month}", sky::month);
@@ -102,4 +113,21 @@ pub fn configure() -> ApplicationBuilder {
 
 async fn missing() -> laravel::view::View {
     view("missing", ()).with_status(404)
+}
+
+struct PublicPages;
+
+impl laravel::inertia::Middleware for PublicPages {
+    fn configure(&self, config: laravel::inertia::Config) -> laravel::inertia::Config {
+        russet::inertia::configure(config)
+    }
+
+    fn root_view(
+        &self,
+        page: &laravel::inertia::RootPage<'_>,
+    ) -> laravel::Result<laravel::view::Html> {
+        russet::inertia::capture(page)?;
+        let assets = russet::inertia::vite(["resources/js/app.tsx"])?;
+        page.view("app").with_html("assets", assets).render()
+    }
 }

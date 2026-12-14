@@ -41,8 +41,15 @@ try {
     assert(await page.evaluate(() => document.body.scrollWidth <= innerWidth));
     assert.equal((await request(page, "read")).status, 401);
     await page.fill("#search", "basil");
+    await page.evaluate(() => { window.recipeList = true });
     await page.locator(".card:visible").click();
     await page.fill("#size", page === a ? "4" : "2");
+    await page.locator('a[rel="next"]').click();
+    await page.waitForURL(url => !url.pathname.includes("pesto"));
+    assert.equal(await page.inputValue("#size"), page === a ? "4" : "2");
+    assert.equal(await page.evaluate(() => window.recipeList), true);
+    await page.goBack();
+    await page.waitForURL("**/recipes/pesto/");
     await page.click("#copy");
     await page.click("#create");
     await page.fill("[name=notes]", page === a ? "private-saffron" : "other");

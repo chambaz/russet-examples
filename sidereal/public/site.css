@@ -30,6 +30,7 @@ header a:hover, footer a:hover, .list a:hover, .groups a:hover, .cards a:hover h
 .brand span { color: var(--gold); font: 2.2rem/1 Georgia,serif }
 .search { display: flex; padding: .4rem }
 button { display: none; border: 0; background: none; color: var(--gold); cursor: pointer }
+main button { display: inline-block; padding: .6rem 0; text-decoration: underline }
 .body { padding-block: clamp(2.5rem,6vw,5rem); min-height: 65vh }
 .hero {
   background: linear-gradient(90deg,#070e19ed,#09142666),linear-gradient(transparent 55%,#0a111b),url("photos/ridge.jpg") center 58%/cover;

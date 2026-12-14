@@ -12,6 +12,8 @@ try {
     if (process.env.PREVIEW && width === 1380)
       await page.screenshot({ path: process.env.PREVIEW });
     await page.getByText("Read the photo essay").click();
+    await page.getByText("Large type").click();
+    await page.evaluate(() => { window.reader = true });
     await page.locator("figure button").first().click();
     await page.keyboard.press("ArrowRight");
     assert.match(
@@ -24,7 +26,9 @@ try {
     await page.locator("#results a").first().waitFor();
     await page.fill("#query", "Sir John Herschel");
     await page.locator("#results a[href$='/archive/282065/']").click();
-    assert.match(await page.title(), /Herschel/);
+    await page.waitForFunction(() => /Herschel/.test(document.title));
+    assert.equal(await page.evaluate(() => window.reader), true);
+    assert.equal(await page.getByText("Large type").getAttribute("aria-pressed"), "true");
     await page.locator("main img").evaluate((img) => img.decode());
   }
 } finally {

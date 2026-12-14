@@ -1,6 +1,13 @@
 # Mise
 
-[Live cookbook](https://mise.russet.site/) · Railway root `/mise` · health check `GET /` · verified on RC4 (`60ce993`).
+Build the public pages with Node 24 (npm 11.10 or newer) and Rust 1.99.
+Set `APP_URL` before the export.
+The build starts one local Inertia renderer on port 13714 and stops it before
+deployment. Use `npm test -- --stress` for the full publishing checks.
+
+[Live cookbook](https://mise.russet.site/) · Railway root `/mise` · health check `GET /`.
+
+The public list and recipes use Inertia. Change the serving count and follow another recipe. Save a copy opens the separate Laravel kitchen. The public build needs no database.
 
 Four original recipes, a private cookbook and a weekly dinner planner. Search the public recipes by ingredient, cuisine or diet. Adjust servings, save a copy and choose dinner days. Save the access key shown on creation. Anyone with the key can open or delete the cookbook. There is no email recovery.
 
@@ -9,7 +16,8 @@ Four original recipes, a private cookbook and a weekly dinner planner. Search th
 ```sh
 cp .env.example .env
 export APP_URL=http://127.0.0.1:8080
-cargo run --locked --release -- russet:build
+npm ci
+npm run export
 docker run --rm -d --name kitchen -p 127.0.0.1:5432:5432 -e POSTGRES_PASSWORD=test postgres:17
 export DATABASE_URL=postgres://postgres:test@127.0.0.1:5432/postgres
 cargo run --locked --release -- serve-kitchen

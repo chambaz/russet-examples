@@ -7,3 +7,7 @@ test-results
 preview.jpg
 scripts
 README.md
+
+bootstrap/ssr/
+public/hot
+public/build/
