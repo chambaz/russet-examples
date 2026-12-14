@@ -1,15 +1,5 @@
 const $ = (s) => document.querySelector(s);
 const all = (s) => [...document.querySelectorAll(s)];
-if ($("#search"))
-  $("#search").oninput = (e) => {
-    const q = e.target.value.toLowerCase().trim();
-    for (const card of all(".card"))
-      card.hidden = !(card.textContent + card.dataset.food)
-        .toLowerCase()
-        .includes(q);
-    $("#empty").hidden = !!$(".card:not([hidden])");
-  };
-
 function measure(line, factor) {
   const match = line.trim().match(/^(\d+(?:\.\d+)?)\s+(\S+)\s+(.+)$/);
   if (!match) return [line.trim(), null];
@@ -23,25 +13,6 @@ function measure(line, factor) {
   ];
 }
 const quantity = (value) => Number(value.toFixed(2));
-if ($("#size")) {
-  const size = $("#size"),
-    copy = $("#copy"),
-    url = new URL(copy.href);
-  size.oninput = () => {
-    if (!size.checkValidity() || !size.value) {
-      copy.removeAttribute("href");
-      return;
-    }
-    for (const li of all("[data-line]")) {
-      const [key, n] = measure(li.dataset.line, size.value / 2);
-      li.textContent = `${quantity(n)} ${key}`;
-    }
-    url.searchParams.set("servings", size.value);
-    copy.href = url.href;
-  };
-  $("#print").onclick = () => window.print();
-}
-
 async function api(action, data = {}) {
   const res = await fetch("/kitchen/api", {
     method: "POST",

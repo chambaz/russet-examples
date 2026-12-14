@@ -46,7 +46,7 @@ def build(*args):
 
 with tempfile.TemporaryDirectory() as tmp:
     os.chdir(tmp)
-    for folder in ["resources","content","public"]:
+    for folder in ["resources","content","public","bootstrap/ssr"]:
         shutil.copytree(root/folder,folder)
     shutil.copy(root/".env.example",".env")
     build()
@@ -55,6 +55,8 @@ with tempfile.TemporaryDirectory() as tmp:
         return {p:p.read_bytes() for p in site.rglob("*") if p.is_file()}
     first=snapshot()
     assert not (site/"kitchen").exists()
+    assert not (site/"_russet/inertia/kitchen").exists()
+    assert len(list((site/"_russet/inertia").rglob("*.json"))) == 5
     report=json.loads(sp.check_output([binary,"russet:check","--seo","--json"]))
     assert not report["broken_links"] and not report["seo_warnings"]
     proc=start()
