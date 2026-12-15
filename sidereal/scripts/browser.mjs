@@ -24,6 +24,7 @@ try {
     await page.fill("#filter", "ori");
     await page.locator('.groups a[href$="/Ori/"]').click();
     await check("Orion");
+    await page.waitForFunction(() => history.state?.page);
     await page.evaluate(() => { window.atlas = true });
     await page.getByText("Rigel", {exact:true}).click();
     await check("Rigel");
@@ -32,6 +33,9 @@ try {
     await page.waitForFunction(() => document.querySelector("h1").textContent !== "Rigel");
     assert.equal(await page.evaluate(() => window.atlas), true);
     await page.locator("aside").getByText("Rigel").waitFor();
+    await page.goto("atlas/Ori/?ref=launch#main");
+    await page.waitForFunction(() => history.state?.page);
+    assert.equal(page.url(), baseURL + "atlas/Ori/?ref=launch#main");
     await page.locator(".search").click();
     await page.fill("#query", "32349");
     await page.getByText(/Sirius · Canis Major/).click();

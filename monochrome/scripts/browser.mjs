@@ -6,12 +6,15 @@ const browser = await chromium.launch({
 try {
   for (const width of [1380, 375]) {
     const page = await browser.newPage({ viewport: { width, height: 880 } });
+    const errors = [];
+    page.on("pageerror", (error) => errors.push(error.message));
     page.setDefaultTimeout(8000);
     await page.goto(process.argv[2]);
     assert(await page.evaluate(() => document.body.scrollWidth <= innerWidth));
     if (process.env.PREVIEW && width === 1380)
       await page.screenshot({ path: process.env.PREVIEW });
     await page.getByText("Read the photo essay").click();
+    await page.waitForFunction(() => history.state?.page);
     await page.getByText("Large type").click();
     await page.evaluate(() => { window.reader = true });
     await page.locator("figure button").first().click();
@@ -30,6 +33,18 @@ try {
     assert.equal(await page.evaluate(() => window.reader), true);
     assert.equal(await page.getByText("Large type").getAttribute("aria-pressed"), "true");
     await page.locator("main img").evaluate((img) => img.decode());
+    await page.goBack();
+    await page.locator("#query").waitFor();
+    assert.equal(await page.inputValue("#query"), "Sir John Herschel");
+    // This ordinary record links back into Inertia through a full document visit.
+    await page.goto(process.argv[2] + "archive/259681/");
+    await page.getByText("More by Carleton E. Watkins").click();
+    await page.locator("#results a").first().waitFor();
+    assert.equal(await page.inputValue("#query"), "Carleton E. Watkins");
+    await page.reload();
+    await page.locator("#results a").first().waitFor();
+    assert.equal(await page.inputValue("#query"), "Carleton E. Watkins");
+    assert.deepEqual(errors, []);
   }
 } finally {
   await browser.close();
