@@ -29,6 +29,7 @@ try {
     await page.selectOption("#end", "701");
     await page.click("#planner button[type=submit]");
     await check(/Grand Central.*Flushing/);
+    await page.waitForFunction(() => history.state?.page);
     assert.equal(page.url(), baseURL + "ride/723/701/");
     await page.click("#save");
     await page.click("#more");
@@ -59,6 +60,12 @@ try {
     assert.equal(await page.inputValue("[name=time]"), "00:00");
     await page.goForward();
     await page.locator("#s723.selected").waitFor();
+    const train = page.url();
+    await page.reload();
+    await page.locator("#s723.selected").waitFor();
+    assert.equal(page.url(), train);
+    assert.match(await page.textContent("#s701"), /Exit: Flushing/);
+    assert.equal(await page.locator("circle.boarding").count(), 2);
     if (width === 375) await page.click("#menu");
     await page.locator("#links").getByText("Saved").click();
     await page.reload();

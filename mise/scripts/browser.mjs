@@ -4,13 +4,14 @@ const origin = process.argv[2];
 const browser = await chromium.launch({
   executablePath: process.env.CHROMIUM_PATH,
 });
+const errors = [];
 async function session(width) {
   const page = await browser.newPage({
     baseURL: origin,
     viewport: { width, height: 880 },
   });
   page.setDefaultTimeout(7000);
-  page.on("pageerror", (e) => console.error(e.message));
+  page.on("pageerror", (e) => errors.push(e.message));
   page.on("dialog", (dialog) => dialog.accept());
   return page;
 }
@@ -35,7 +36,9 @@ try {
   const a = await session(1380),
     b = await session(375);
   for (const page of [a, b]) {
-    await page.goto("/");
+    await page.goto("/?ref=launch");
+    await page.waitForFunction(() => history.state?.page);
+    assert.equal(new URL(page.url()).search, "?ref=launch");
     if (page === a && process.env.PREVIEW)
       await page.screenshot({ path: process.env.PREVIEW });
     assert(await page.evaluate(() => document.body.scrollWidth <= innerWidth));
@@ -43,6 +46,11 @@ try {
     await page.fill("#search", "basil");
     await page.evaluate(() => { window.recipeList = true });
     await page.locator(".card:visible").click();
+    await page.locator("#size").waitFor();
+    await page.goBack();
+    await page.locator("#search").waitFor();
+    assert.equal(await page.inputValue("#search"), "basil");
+    await page.goForward();
     await page.fill("#size", page === a ? "4" : "2");
     await page.locator('a[rel="next"]').click();
     await page.waitForURL(url => !url.pathname.includes("pesto"));
@@ -111,6 +119,7 @@ try {
       200,
     );
   assert.equal((await request(other, "read")).status, 401);
+  assert.deepEqual(errors, []);
 } finally {
   await browser.close();
 }

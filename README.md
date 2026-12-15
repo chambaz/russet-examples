@@ -27,7 +27,7 @@ Mise serves its public files alongside the private Laravel kitchen.
 
 ## Run an example
 
-Use Rust 1.99 or later, Node 24 and npm 11. The apps pin `russet` to `0.1.0-rc.7` and `russet-inertia` to `0.1.0-rc.3`. For [Monochrome](monochrome/), first run `python3 scripts/archive.py` in the app directory.
+Use Rust 1.99 or later, Node 24 and npm 11. The apps pin `russet` to `0.1.0-rc.7` and `russet-inertia` to `0.1.0-rc.4`. For [Monochrome](monochrome/), first run `python3 scripts/archive.py` in the app directory.
 
 ```sh
 git clone https://github.com/chambaz/russet-examples.git
@@ -41,6 +41,9 @@ cargo run --release --locked -- russet:serve --port 8080
 Open <http://127.0.0.1:8080/>. To publish, set `APP_URL` in `.env`, rebuild and serve `_site/` at that URL. Each app supports a path prefix.
 
 ## Verify the examples
+
+Run `npm run typecheck` in any app to check the React code. `npm test` runs
+the same strict TypeScript checks before building the site.
 
 For Mise, follow its [database setup](mise/README.md) and export `TEST_DATABASE_URL` for a disposable PostgreSQL instance before running the loop.
 

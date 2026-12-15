@@ -1,13 +1,13 @@
-import { createInertiaApp, Link, usePage } from '@inertiajs/react'
-import { published, staticClient } from 'russet-inertia'
+import { createInertiaApp, Link, usePage, useRemember, type ResolvedComponent } from '@inertiajs/react'
+import { published, staticOptions } from 'russet-inertia'
 import { useEffect, useRef, useState } from 'react'
 
 function usePath() {
-  const { russet } = usePage().props
-  return (path) => published(russet?.base ?? '/', path)
+  const { russet } = usePage<{ russet?: { base: string } }>().props
+  return (path: string) => published(russet?.base ?? '/', path)
 }
 
-function Layout({ children }) {
+function Layout({ children }: { children: React.ReactNode }) {
   const path = usePath()
   const [large, setLarge] = useState(false)
   return (
@@ -41,7 +41,24 @@ function Layout({ children }) {
   )
 }
 
-function Contents({ posts }) {
+type Summary = { title: string; permalink: string; data: { kind: string; by: string } }
+type StoryProps = {
+  page: { title: string; data: Summary['data'] & { plates: number[]; captions: string[] } }
+  content: string
+  credits: Record<number, { maker: string; thumb: string }>
+  contents: Summary[]
+}
+type RecordData = {
+  number: string; plate: string; maker: string; year: string; place: string; subject: string; credit: string
+}
+type ArchiveProps = {
+  posts: { title: string; permalink: string; data: { year: string; maker: string; plate?: string } }[]
+  pagination: { page: number; pages: number; previous: string | null; next: string | null }
+  plates: string[]
+}
+type Result = { url: string; title: string; description: string; content: string; collection: string }
+
+function Contents({ posts }: { posts: Summary[] }) {
   const path = usePath()
   return posts.map((item) => (
     <Link key={item.permalink} className="row" href={path(item.permalink)}>
@@ -52,7 +69,7 @@ function Contents({ posts }) {
   ))
 }
 
-function Issue({ posts, section }) {
+function Issue({ posts, section }: { posts: Summary[]; section: { title: string } }) {
   return (
     <>
       <small>Issue 01</small>
@@ -62,14 +79,14 @@ function Issue({ posts, section }) {
   )
 }
 
-function Story({ page, content, credits, contents }) {
+function Story({ page, content, credits, contents }: StoryProps) {
   const path = usePath()
   const { kind, by, plates, captions } = page.data
-  const dialog = useRef(null)
-  const [index, setIndex] = useState(null)
-  function show(i) {
+  const dialog = useRef<HTMLDialogElement>(null)
+  const [index, setIndex] = useState<number | null>(null)
+  function show(i: number) {
     setIndex((i + plates.length) % plates.length)
-    dialog.current.showModal()
+    dialog.current?.showModal()
   }
   return (
     <>
@@ -101,8 +118,9 @@ function Story({ page, content, credits, contents }) {
       ))}
       <dialog
         ref={dialog}
-        onClick={() => dialog.current.close()}
+        onClick={() => dialog.current?.close()}
         onKeyDown={(e) => {
+          if (index === null) return
           if (e.key === 'ArrowRight') show(index + 1)
           if (e.key === 'ArrowLeft') show(index - 1)
         }}
@@ -115,10 +133,10 @@ function Story({ page, content, credits, contents }) {
   )
 }
 
-function Plate({ page }) {
+function Plate({ page }: { page: { title: string; description: string; data: RecordData } }) {
   const path = usePath()
   const { number, plate, maker, year, place, subject, credit } = page.data
-  const search = (q) => path(`/archive/?q=${encodeURIComponent(q)}`)
+  const search = (q: string) => path(`/archive/?q=${encodeURIComponent(q)}`)
   return (
     <>
       <small>The Met / {number}</small>
@@ -144,15 +162,17 @@ function Plate({ page }) {
   )
 }
 
-let searchIndex
-function Archive({ posts, pagination, plates }) {
+let searchIndex: Promise<Result[]> | undefined
+function Archive({ posts, pagination, plates }: ArchiveProps) {
   const path = usePath()
-  const [query, setQuery] = useState('')
-  const [matches, setMatches] = useState([])
+  const [query, setQuery] = useRemember<string | null>(null, 'archive.search')
+  const [matches, setMatches] = useState<Result[]>([])
   const [status, setStatus] = useState('')
   const [limit, setLimit] = useState(48)
-  useEffect(() => setQuery(new URLSearchParams(location.search).get('q') || ''), [])
-  const term = query.trim().toLowerCase()
+  useEffect(() => {
+    if (query === null) setQuery(new URLSearchParams(location.search).get('q') ?? '')
+  }, [query, setQuery])
+  const term = (query ?? '').trim().toLowerCase()
   useEffect(() => {
     let active = true
     setLimit(48)
@@ -196,14 +216,14 @@ function Archive({ posts, pagination, plates }) {
           type="search"
           id="query"
           placeholder="Try Julia Margaret Cameron"
-          value={query}
+          value={query ?? ''}
           onChange={(e) => setQuery(e.target.value)}
         />
       </label>
       <p role="status">{status}</p>
       <div id="results">
         {matches.slice(0, limit).map((row) => {
-          const Tag = row.url.includes('/issue/') || plates.includes(row.url.split('/').at(-2)) ? Link : 'a'
+          const Tag = row.collection === 'issue' || plates.includes(row.url.split('/').at(-2) ?? '') ? Link : 'a'
           return (
             <Tag key={row.url} className="row" href={row.url}>
               <span />
@@ -235,6 +255,6 @@ function Archive({ posts, pagination, plates }) {
   )
 }
 
-const pages = { Issue, Story, Archive, Plate }
-for (const page of Object.values(pages)) page.layout = (child) => <Layout>{child}</Layout>
-void createInertiaApp({ serverHead: true, http: staticClient(), resolve: (name) => pages[name] })
+const pages: Record<string, ResolvedComponent> = { Issue, Story, Archive, Plate }
+for (const page of Object.values(pages)) page.layout = (child: React.ReactNode) => <Layout>{child}</Layout>
+void createInertiaApp({ serverHead: true, ...staticOptions(), resolve: (name) => pages[name] })

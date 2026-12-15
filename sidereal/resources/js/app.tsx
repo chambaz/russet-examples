@@ -1,13 +1,24 @@
-import { createInertiaApp, Link, usePage } from '@inertiajs/react'
-import { published, staticClient } from 'russet-inertia'
+import { createInertiaApp, Link, usePage, type ResolvedComponent } from '@inertiajs/react'
+import { published, staticOptions } from 'russet-inertia'
 import { useState } from 'react'
 
 function usePath() {
-  const { russet } = usePage().props
-  return (path) => published(russet?.base ?? '/', path)
+  const { russet } = usePage<{ russet?: { base: string } }>().props
+  return (path: string) => published(russet?.base ?? '/', path)
 }
 
-function Stars({ stars }) {
+type CatalogStar = {
+  hip: number
+  name: string
+  con: string
+  mag: number
+  ly: number | null
+  spectrum: string
+  ra: number
+  dec: number
+}
+
+function Stars({ stars }: { stars: CatalogStar[] }) {
   const path = usePath()
   return (
     <div className="list">
@@ -23,7 +34,7 @@ function Stars({ stars }) {
   )
 }
 
-function Group({ code, name, stars }) {
+function Group({ code, name, stars }: { code: string; name: string; stars: CatalogStar[] }) {
   const path = usePath()
   return (
     <>
@@ -40,7 +51,7 @@ function Group({ code, name, stars }) {
   )
 }
 
-function Star({ star, name, neighbors }) {
+function Star({ star, name, neighbors }: { star: CatalogStar; name: string; neighbors: CatalogStar[] }) {
   const path = usePath()
   const [latitude, setLatitude] = useState('40')
   const altitude = 90 - Math.abs(Number(latitude) - star.dec)
@@ -113,11 +124,11 @@ function Star({ star, name, neighbors }) {
   )
 }
 
-function Atlas({ children }) {
+function Atlas({ children }: { children: React.ReactNode }) {
   const path = usePath()
   const [menu, setMenu] = useState(false)
-  const [tray, setTray] = useState([])
-  const { star } = usePage().props
+  const [tray, setTray] = useState<CatalogStar[]>([])
+  const { star } = usePage<{ star?: CatalogStar }>().props
   const selected = star && tray.some((s) => s.hip === star.hip)
   return (
     <>
@@ -191,5 +202,6 @@ function Atlas({ children }) {
   )
 }
 
-Group.layout = Star.layout = (page) => <Atlas>{page}</Atlas>
-void createInertiaApp({ serverHead: true, http: staticClient(), resolve: (name) => ({ Group, Star })[name] })
+const pages: Record<string, ResolvedComponent> = { Group, Star }
+Group.layout = Star.layout = (page: React.ReactNode) => <Atlas>{page}</Atlas>
+void createInertiaApp({ serverHead: true, ...staticOptions(), resolve: (name) => pages[name] })

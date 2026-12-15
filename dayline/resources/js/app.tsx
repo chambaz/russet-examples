@@ -1,16 +1,23 @@
-import { createInertiaApp, Link, usePage } from '@inertiajs/react'
-import { published, staticClient } from 'russet-inertia'
-import { createContext, useContext, useEffect, useRef, useState } from 'react'
-import { calendar, seconds, trace } from './schedule'
+import { createInertiaApp, Link, usePage, type ResolvedComponent } from '@inertiajs/react'
+import { published, staticOptions } from 'russet-inertia'
+import { createContext, useContext, useEffect, useState } from 'react'
+import { calendar, seconds, trace, type Stop } from './schedule'
 
-const Options = createContext(null)
-const defaults = { time: '08:00', day: '0', order: 'depart' }
+type StationInfo = { name: string; lat: number; lon: number; lines: string[] }
+type StationProps = { station: StationInfo; id: number; destinations: [number, StationInfo][] }
+type RideProps = {
+  a: number; b: number; from: StationInfo; to: StationInfo; reverse: boolean
+  rows: [number, string, string, string, string, number, number][]
+}
+type Filters = { time: string; day: string; order: 'depart' | 'arrive' | 'duration' }
+const Options = createContext<[Filters, (filters: Filters) => void] | null>(null)
+const defaults: Filters = { time: '08:00', day: '0', order: 'depart' }
 function usePath() {
-  const { russet } = usePage().props
-  return (path) => published(russet?.base ?? '/', path)
+  const { russet } = usePage<{ russet?: { base: string } }>().props
+  return (path: string) => published(russet?.base ?? '/', path)
 }
 
-function Layout({ children }) {
+function Layout({ children }: { children: React.ReactNode }) {
   const path = usePath()
   const options = useState(defaults)
   const [open, setOpen] = useState(false)
@@ -81,7 +88,7 @@ function Layout({ children }) {
   )
 }
 
-function Station({ station, id, destinations }) {
+function Station({ station, id, destinations }: StationProps) {
   const path = usePath()
   return (
     <>
@@ -114,11 +121,11 @@ function Station({ station, id, destinations }) {
   )
 }
 
-function Save({ route }) {
+function Save({ route }: { route: string }) {
   const path = usePath()
   const [saved, setSaved] = useState(false)
   const [error, setError] = useState(false)
-  function update(toggle) {
+  function update(toggle: boolean) {
     try {
       const key = `dayline:20261216:${new URL(path('/'), location.origin).href}`
       const rides = new Map(JSON.parse(localStorage.getItem(key) || '[]'))
@@ -143,12 +150,14 @@ function Save({ route }) {
   )
 }
 
-function Ride({ a, b, from, to, reverse, rows }) {
+function Ride({ a, b, from, to, reverse, rows }: RideProps) {
   const path = usePath()
-  const [options, setOptions] = useContext(Options)
-  const [limit, setLimit] = useState(null)
+  const filters = useContext(Options)
+  const [limit, setLimit] = useState<number | null>(null)
   useEffect(() => setLimit(12), [])
-  function change(e) {
+  if (!filters) throw new Error('Ride requires the timetable layout')
+  const [options, setOptions] = filters
+  function change(e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) {
     setOptions({ ...options, [e.target.name]: e.target.value })
     setLimit(12)
   }
@@ -261,7 +270,7 @@ function Ride({ a, b, from, to, reverse, rows }) {
           ))}
         </tbody>
       </table>
-      {shown.length < matches.length && (
+      {limit !== null && shown.length < matches.length && (
         <button id="more" onClick={() => setLimit(limit + 12)}>
           More trains ↓
         </button>
@@ -273,12 +282,23 @@ function Ride({ a, b, from, to, reverse, rows }) {
   )
 }
 
-function Train({ n, line, toward, calls }) {
+function Train({ n, line, toward, calls }: { n: number; line: string; toward: string; calls: Stop[] }) {
   const path = usePath()
-  const figure = useRef(null)
+  const [visit, setVisit] = useState<URL | null>(null)
   useEffect(() => {
-    trace(figure.current)
+    // The boarding stop is a browser fragment, absent from the initial server page.
+    const readStops = () => setVisit(new URL(location.href))
+    readStops()
+    window.addEventListener('hashchange', readStops)
+    return () => window.removeEventListener('hashchange', readStops)
   }, [])
+  const start = calls.findIndex(([id]) => `#s${id}` === visit?.hash)
+  const end = calls.findIndex(([id]) => String(id) === visit?.searchParams.get('to'))
+  const label = (i: number) => {
+    if (start < 0 || end <= start) return ''
+    return i === start ? 'Board: ' : i === end ? 'Exit: ' : ''
+  }
+  const points = trace(calls)
   return (
     <>
       <a href={path(`/lines/${line}/`)}>← Line {line}</a>
@@ -298,9 +318,10 @@ function Train({ n, line, toward, calls }) {
             </tr>
           </thead>
           <tbody>
-            {calls.map(([id, name, arr, dep, lat, lon], i) => (
-              <tr key={id} id={`s${id}`} data-lat={lat} data-lon={lon}>
+            {calls.map(([id, name, arr, dep], i) => (
+              <tr key={id} id={`s${id}`} className={label(i) ? 'selected' : undefined}>
                 <td>
+                  {label(i)}
                   <Link href={path(`/stations/${id}/`)}>{name}</Link>
                 </td>
                 <td>{i ? arr : '—'}</td>
@@ -309,8 +330,15 @@ function Train({ n, line, toward, calls }) {
             ))}
           </tbody>
         </table>
-        <figure hidden id="trace" ref={figure}>
-          <svg viewBox="0 0 340 420" role="img" aria-label="Station coordinates, north up" />
+        <figure id="trace">
+          <svg viewBox="0 0 340 420" role="img" aria-label="Station coordinates, north up">
+            <polyline points={points.map(({ x, y }) => `${x},${y}`).join(' ')} />
+            {points.map(({ x, y }, i) => (
+              <circle key={calls[i][0]} cx={x} cy={y} r={4} className={i === start || label(i) ? 'boarding' : undefined}>
+                <title>{label(i) + calls[i][1]}</title>
+              </circle>
+            ))}
+          </svg>
           <figcaption>Stop positions · North up · Straight lines between stops</figcaption>
         </figure>
       </div>
@@ -318,9 +346,10 @@ function Train({ n, line, toward, calls }) {
   )
 }
 
-Station.layout = Ride.layout = Train.layout = (page) => <Layout>{page}</Layout>
+const pages: Record<string, ResolvedComponent> = { Station, Ride, Train }
+Station.layout = Ride.layout = Train.layout = (page: React.ReactNode) => <Layout>{page}</Layout>
 void createInertiaApp({
   serverHead: true,
-  http: staticClient(),
-  resolve: (name) => ({ Station, Ride, Train })[name],
+  ...staticOptions(),
+  resolve: (name) => pages[name],
 })

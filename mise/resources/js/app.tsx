@@ -1,14 +1,23 @@
-import { createInertiaApp, Link, usePage } from '@inertiajs/react'
-import { published, staticClient } from 'russet-inertia'
+import { createInertiaApp, Link, usePage, useRemember, type ResolvedComponent } from '@inertiajs/react'
+import { published, staticOptions } from 'russet-inertia'
 import { createContext, useContext, useState } from 'react'
 
-const Servings = createContext(null)
-function usePath() {
-  const { russet } = usePage().props
-  return (path) => published(russet?.base ?? '/', path)
+type Details = { photo: string; style: string; minutes: number; ingredients: string[] }
+type RecipeLink = { title: string; href: string }
+type Card = RecipeLink & Details & { description: string }
+type RecipeProps = {
+  page: { title: string; slug: string; data: Details }
+  content: string
+  other: RecipeLink | null
 }
 
-function Layout({ children }) {
+const Servings = createContext<[string, (size: string) => void] | null>(null)
+function usePath() {
+  const { russet } = usePage<{ russet?: { base: string } }>().props
+  return (path: string) => published(russet?.base ?? '/', path)
+}
+
+function Layout({ children }: { children: React.ReactNode }) {
   const path = usePath()
   const servings = useState('2')
   return (
@@ -32,9 +41,9 @@ function Layout({ children }) {
   )
 }
 
-function Recipes({ cards }) {
+function Recipes({ cards }: { cards: Card[] }) {
   const path = usePath()
-  const [query, setQuery] = useState('')
+  const [query, setQuery] = useRemember('', 'recipes.search')
   const results = cards.filter((card) =>
     [card.style, card.title, card.description, ...card.ingredients]
       .join(' ')
@@ -71,9 +80,11 @@ function Recipes({ cards }) {
   )
 }
 
-function Recipe({ page, content, other }) {
+function Recipe({ page, content, other }: RecipeProps) {
   const path = usePath()
-  const [size, setSize] = useContext(Servings)
+  const servings = useContext(Servings)
+  if (!servings) throw new Error('Recipe requires the cookbook layout')
+  const [size, setSize] = servings
   const valid = Number.isInteger(+size) && +size >= 1 && +size <= 100
   const { photo, style, minutes, ingredients } = page.data
   return (
@@ -127,9 +138,10 @@ function Recipe({ page, content, other }) {
   )
 }
 
-Recipe.layout = Recipes.layout = (page) => <Layout>{page}</Layout>
+const pages: Record<string, ResolvedComponent> = { Recipe, Recipes }
+Recipe.layout = Recipes.layout = (page: React.ReactNode) => <Layout>{page}</Layout>
 void createInertiaApp({
   serverHead: true,
-  http: staticClient(),
-  resolve: (name) => ({ Recipe, Recipes })[name],
+  ...staticOptions(),
+  resolve: (name) => pages[name],
 })
