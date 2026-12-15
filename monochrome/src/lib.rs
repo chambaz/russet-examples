@@ -40,8 +40,8 @@ pub fn configure() -> ApplicationBuilder {
                 .collection(
                     MarkdownCollection::new("archive")
                         .index_inertia("/archive/", "Archive")
-                        .template("record")
                         .inertia_template("Plate")
+                        .template("record")
                         .inertia_fields([
                             "maker", "year", "place", "subject", "credit", "number", "plate",
                         ])
