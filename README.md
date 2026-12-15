@@ -27,7 +27,7 @@ Mise serves its public files alongside the private Laravel kitchen.
 
 ## Run an example
 
-Use Rust 1.99 or later, Node 24 and npm 11. The apps pin `russet` to `0.1.0-rc.7` and `russet-inertia` to `0.1.0-rc.4`. For [Monochrome](monochrome/), first run `python3 scripts/archive.py` in the app directory.
+Use Rust 1.99 or later, Node 24 and npm 11. The apps pin `russet` to `0.1.0` and `russet-inertia` to `0.1.0`. For [Monochrome](monochrome/), first run `python3 scripts/archive.py` in the app directory.
 
 ```sh
 git clone https://github.com/chambaz/russet-examples.git
