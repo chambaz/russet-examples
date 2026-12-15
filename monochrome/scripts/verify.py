@@ -69,6 +69,9 @@ with tempfile.TemporaryDirectory() as tmp:
                 urls.add(item.text)
         assert len(urls) == 51047
         sp.run(generate, check=True)
+    # Explicitly naming the default view must produce the same HTML and no sidecar.
+    record = next(p for p in Path("content/archive").glob("[0-9]*.md") if p.stem not in illustrated)
+    record.write_text(record.read_text().replace("---\n", "---\ntemplate: record\n", 1))
     build()
     assert before == digest()
     with http.server.ThreadingHTTPServer(("127.0.0.1",0), Quiet) as server:
