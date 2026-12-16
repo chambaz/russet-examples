@@ -73,6 +73,8 @@ def check_timetable(prefix):
 
 def inspect(prefix=""):
     assert f'data-base-path="{prefix}/"' in (site / "index.html").read_text()
+    guide = (site / "handbook/data/downloads/index.html").read_text()
+    assert '<pre tabindex="0"><code class="language-python">def seconds(' in guide
     pages = json.loads((site / ".russet-manifest.json").read_text())["pages"]
     info = json.loads((site / "publication.json").read_text())
     assert info == dict(targets=len(pages), stations=115, articles=9, rides=6241)

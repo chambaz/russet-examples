@@ -42,7 +42,7 @@ Use `npm run render -- cargo run --release --locked -- russet:build --drafts` an
   account for terrain, refraction or the movement of stars since J2000.
 - The journal uses typed YAML metadata, image variants, a nested bundle,
   two paginated taxonomies, Atom and RSS. Guides use nested paths, TOML and
-  YAML, tables, heading links and highlighted code.
+  YAML, tables, heading links and fenced code blocks.
 - Templates use JSON, TOML and YAML site data, SEO tags and fingerprinted
   assets. A search provider adds stars and constellations to Russet’s Markdown
   index. Russet checks destinations and rejects duplicate URLs. The browser

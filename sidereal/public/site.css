@@ -71,7 +71,7 @@ article p { color: #d8dfe9; font: 1.22rem/1.7 Georgia,serif }
 article h2 { margin-top: 1.3em; font-size: 2rem }
 article nav { margin-top: 2rem }
 article img { max-height: 28rem; object-fit: cover }
-pre { padding: 1rem; overflow: auto; font-size: .86rem; background: #111d2d }
+pre { padding: 1rem; overflow: auto; font-size: .86rem; background: #111d2d; color: var(--ink); border: 1px solid var(--line) }
 table { border-collapse: collapse }
 th, td { border-bottom: 1px solid var(--line); padding: .5rem 1rem; text-align: left }
 @media(max-width: 850px) {
