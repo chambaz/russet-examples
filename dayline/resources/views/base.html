@@ -6,7 +6,6 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   {% block meta %}{{ seo() }}{% endblock %}
   <link rel="stylesheet" href="{{ asset_url('dayline.css', fingerprint=true) }}">
-  {% if current.collection == "handbook" %}<link rel="stylesheet" href="/giallo-light.css">{% endif %}
   <script src="{{ asset_url('dayline.js', fingerprint=true) }}" defer></script>
 </head>
 <body>

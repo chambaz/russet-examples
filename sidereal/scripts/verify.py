@@ -85,7 +85,8 @@ def inspect(folder, prefix="", drafts=False):
     assert origin + prefix + "/sitemap.xml" in read("robots.txt")
     assert prefix + "/site.css?v=" in read("index.html")
     assert f'data-base-path="{prefix}/"' in read("index.html")
-    assert "rs-" in read("guides/charts/coordinates/index.html")
+    guide = read("guides/charts/coordinates/index.html")
+    assert '<pre tabindex="0"><code class="language-python">def transit_altitude(' in guide
     assert prefix + "/journal/lunar-shadow/media/terminator.jpg" in read("journal/lunar-shadow/index.html")
 
 
