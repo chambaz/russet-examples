@@ -17,6 +17,13 @@ try {
     await page.waitForFunction(() => history.state?.page);
     await page.getByText("Large type").click();
     await page.evaluate(() => { window.reader = true });
+    const reading = page.getByRole("navigation", { name: "Continue reading" });
+    assert.equal(await reading.locator('[rel="prev"]').count(), 0);
+    await reading.locator('[rel="next"]').click();
+    await page.waitForURL(process.argv[2] + "issue/focus/");
+    await reading.locator('[rel="prev"]').click();
+    await page.waitForURL(process.argv[2] + "issue/reflection/");
+    assert.equal(await page.evaluate(() => window.reader), true);
     await page.locator("figure button").first().click();
     await page.keyboard.press("ArrowRight");
     assert.match(

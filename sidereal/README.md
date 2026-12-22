@@ -31,6 +31,11 @@ for a server that mounts the contents of `_site/` at `/field/`.
 Use `npm run render -- cargo run --release --locked -- russet:build --drafts` and `russet:serve --drafts` for a separate
 `_site-drafts/` preview. Run `russet:list` to see where each target came from.
 
+## Write a journal entry
+
+Run `cargo run --release --locked -- russet:make journal "Morning sky"`.
+The [stub](resources/stubs/russet/journal.md) supplies a known author and a cover for the [typed journal entry](src/publishing.rs). Replace the sample values before publishing. The [article template](resources/views/article.html) links to adjacent entries. To preserve an old URL, add `aliases` as in [Your first night outside](content/guides/basics/first-night.md).
+
 ## What the build exercises
 
 - `src/lib.rs` registers static pages, redirects, a custom 404, JSON, robots.txt
@@ -42,7 +47,7 @@ Use `npm run render -- cargo run --release --locked -- russet:build --drafts` an
   account for terrain, refraction or the movement of stars since J2000.
 - The journal uses typed YAML metadata, image variants, a nested bundle,
   two paginated taxonomies, Atom and RSS. Guides use nested paths, TOML and
-  YAML, tables, heading links and highlighted code.
+  YAML, tables, heading links and fenced code blocks.
 - Templates use JSON, TOML and YAML site data, SEO tags and fingerprinted
   assets. A search provider adds stars and constellations to Russet’s Markdown
   index. Russet checks destinations and rejects duplicate URLs. The browser

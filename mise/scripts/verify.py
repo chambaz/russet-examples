@@ -57,6 +57,7 @@ with tempfile.TemporaryDirectory() as tmp:
     assert not (site/"kitchen").exists()
     assert not (site/"_russet/inertia/kitchen").exists()
     assert len(list((site/"_russet/inertia").rglob("*.json"))) == 5
+    assert 'rel="next"' not in (site/"recipes/grains/index.html").read_text()
     report=json.loads(sp.check_output([binary,"russet:check","--seo","--json"]))
     assert not report["broken_links"] and not report["seo_warnings"]
     proc=start()
@@ -80,7 +81,7 @@ with tempfile.TemporaryDirectory() as tmp:
         proc.wait()
     path=Path("content/recipes/temporary.md")
     text=Path("content/recipes/pesto.md").read_text()
-    path.write_text(text.replace("---\n","---\ndraft: true\n",1))
+    sp.run([binary, "russet:make", "recipes", "Temporary"], check=True)
     build("--drafts")
     assert Path("_site-drafts/recipes/temporary/index.html").exists()
     path.write_text(text+"\n[bad](/missing/)")
@@ -98,3 +99,4 @@ with tempfile.TemporaryDirectory() as tmp:
     os.environ["APP_URL"]=origin+"/cook"
     build()
     assert '/cook/kitchen/' in (site/"index.html").read_text()
+    assert '/cook/recipes/salad/' in (site/"recipes/pesto/index.html").read_text()

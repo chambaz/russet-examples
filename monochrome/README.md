@@ -22,6 +22,11 @@ CHROMIUM_PATH=/usr/bin/chromium npm test -- --stress
 
 Edit `content/issue` in Markdown. Dates control order, newest first. Use `--drafts` for a private preview. Rebuild after a scheduled date to publish. Do not edit `content/archive`: the generator owns it. It expands the checked-in extract without network access. The stress test adds 40,000 temporary entries.
 
+## Write a photo essay
+
+Run `cargo run --release --locked -- russet:make issue "First study"`.
+In the [stub](resources/stubs/russet/issue.md), each plate ID has a matching caption. Choose plates from `public/plates/`. The [middleware](src/lib.rs) finds the essay by permalink and loads the credits. The [reader](resources/js/app.tsx) uses `page.previous` and `page.next` to change stories without losing the type size.
+
 ## Source
 
 [Met Open Access snapshot](https://github.com/metmuseum/openaccess/tree/183c7833db6b66300c20ea1c7768abe02540ec66) (CC0). Download the LFS object `MetObjects.csv` and run `python3 scripts/archive.py --import-csv MetObjects.csv` to refresh. The import selects public-domain records from Photographs, then photographic ephemera. The issue launch date is the archive publication date. The original dates and credits appear on each record.

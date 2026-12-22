@@ -53,7 +53,7 @@ try {
     await page.goForward();
     await page.fill("#size", page === a ? "4" : "2");
     await page.locator('a[rel="next"]').click();
-    await page.waitForURL(url => !url.pathname.includes("pesto"));
+    await page.waitForURL("**/recipes/salad/");
     assert.equal(await page.inputValue("#size"), page === a ? "4" : "2");
     assert.equal(await page.evaluate(() => window.recipeList), true);
     await page.goBack();

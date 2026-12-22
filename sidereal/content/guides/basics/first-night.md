@@ -1,6 +1,7 @@
 ---
 title: Your first night outside
 description: Pick a patch of sky and learn it in three short visits.
+aliases: ["/first-night/"]
 ---
 ## Before dark
 

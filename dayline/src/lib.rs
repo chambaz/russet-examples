@@ -3,8 +3,8 @@ mod publishing;
 
 use laravel::{Application, foundation::ApplicationBuilder, prelude::*};
 use russet::{
-    BuildStage, Feed, Highlighting, MarkdownCollection, RussetConfig, RussetServiceProvider,
-    Search, Seo, Taxonomy,
+    BuildStage, Feed, MarkdownCollection, RussetConfig, RussetServiceProvider, Search, Seo,
+    Taxonomy,
 };
 
 pub fn configure() -> ApplicationBuilder {
@@ -35,7 +35,6 @@ pub fn configure() -> ApplicationBuilder {
                 .max_crawl_pages(150)
                 .render_concurrency(env.get("RENDER_CONCURRENCY").unwrap_or(8))
                 .smart_punctuation(true)
-                .syntax_highlighting(Highlighting::classes("github-light", "github-dark"))
                 .seo(
                     Seo::new()
                         .title_separator(" / ")

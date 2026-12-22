@@ -7,6 +7,10 @@
 <img src="{{ photo.url }}" width="{{ photo.width }}" height="{{ photo.height }}" alt="{{ page.data.alt }}">
 {{ content }}
 <a class="primary" href="/stations/{{ page.data.station }}/">Trains from this stop →</a>
+<nav aria-label="More city guides">
+{% if page.previous %}<a rel="prev" href="{{ page.previous.permalink }}">← {{ page.previous.title }}</a>{% endif %}
+{% if page.next %}<a rel="next" href="{{ page.next.permalink }}">{{ page.next.title }} →</a>{% endif %}
+</nav>
 <nav>{% for link in page.terms.tags %}<a href="{{ link.permalink }}">#{{ link.name }}</a>{% endfor %}</nav>
 </article>
 {% endblock %}

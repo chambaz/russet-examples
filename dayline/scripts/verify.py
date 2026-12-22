@@ -73,6 +73,13 @@ def check_timetable(prefix):
 
 def inspect(prefix=""):
     assert f'data-base-path="{prefix}/"' in (site / "index.html").read_text()
+    midtown = (site / "guides/midtown/index.html").read_text()
+    assert "flatiron.md" not in midtown
+    assert f'href="{prefix}/guides/flatiron/">the point of Broadway</a>' in midtown
+    assert f'rel="prev" href="{prefix}/guides/dumbo/"' in midtown
+    assert f'rel="next" href="{prefix}/guides/flatiron/"' in midtown
+    guide = (site / "handbook/data/downloads/index.html").read_text()
+    assert '<pre tabindex="0"><code class="language-python">def seconds(' in guide
     pages = json.loads((site / ".russet-manifest.json").read_text())["pages"]
     info = json.loads((site / "publication.json").read_text())
     assert info == dict(targets=len(pages), stations=115, articles=9, rides=6241)
@@ -130,8 +137,11 @@ def verify(stress):
     inspect()
     browser()
     baseline = digest()
+    run("make", "guides", "Evening walk")
     run("build", "--drafts")
     preview = Path("_site-drafts")
+    assert "noindex" in (preview / "guides/evening-walk/index.html").read_text()
+    Path("content/guides/evening-walk.md").unlink()
     assert "noindex" in (preview / "guides/draft/index.html").read_text()
     assert "noindex" in (preview / "guides/page/3/index.html").read_text()
     assert not (preview / "tags/theater").exists()

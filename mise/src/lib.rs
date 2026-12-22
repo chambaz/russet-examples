@@ -68,18 +68,6 @@ async fn recipes(
 struct PublicPages;
 
 impl laravel::inertia::Middleware for PublicPages {
-    async fn share(&self, request: &Request) -> laravel::Result<laravel::inertia::Props> {
-        let repo = laravel::resolve::<russet::ContentRepository>().await?;
-        let other = repo
-            .all()
-            .iter()
-            .find(|entry| {
-                entry.collection == "recipes"
-                    && entry.permalink.trim_end_matches('/') != request.path().trim_end_matches('/')
-            })
-            .map(|entry| serde_json::json!({"title":entry.title,"href":entry.permalink}));
-        Ok(laravel::inertia::props! {other => other})
-    }
     fn configure(&self, config: laravel::inertia::Config) -> laravel::inertia::Config {
         russet::inertia::configure(config)
     }

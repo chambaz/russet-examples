@@ -86,7 +86,7 @@ article h1,.journey { font-size: clamp(2.3rem,5vw,4.3rem) }
 article h2 { font-size: 1.95rem; margin-top: 1.4em }
 article p { font: 1.24rem/1.62 Georgia,serif; color: #28323d }
 article img { margin: 1.5rem auto; max-height: 26rem }
-pre { overflow-x: auto; padding: 1rem; background: white; font-size: .86rem }
+pre { overflow-x: auto; padding: 1rem; background: white; color: var(--ink); border: 1px solid var(--rule); font-size: .86rem }
 summary { font-weight: bold; color: var(--blue); margin-bottom: 1.6rem }
 #options { align-items: end; gap: 1rem; margin-top: 2rem }
 #options button { padding: .75rem 1rem }

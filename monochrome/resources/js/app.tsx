@@ -42,8 +42,9 @@ function Layout({ children }: { children: React.ReactNode }) {
 }
 
 type Summary = { title: string; permalink: string; data: { kind: string; by: string } }
+type Neighbor = { title: string; permalink: string }
 type StoryProps = {
-  page: { title: string; data: Summary['data'] & { plates: number[]; captions: string[] } }
+  page: { title: string; previous: Neighbor | null; next: Neighbor | null; data: Summary['data'] & { plates: number[]; captions: string[] } }
   content: string
   credits: Record<number, { maker: string; thumb: string }>
   contents: Summary[]
@@ -128,6 +129,14 @@ function Story({ page, content, credits, contents }: StoryProps) {
         <button>Close</button>
         {index !== null && <img src={path(`/plates/${plates[index]}.jpg`)} alt={captions[index]} />}
       </dialog>
+      <nav aria-label="Continue reading">
+        {page.previous && (
+          <Link rel="prev" href={path(page.previous.permalink)}>← {page.previous.title}</Link>
+        )}
+        {page.next && (
+          <Link rel="next" href={path(page.next.permalink)}>{page.next.title} →</Link>
+        )}
+      </nav>
       <Contents posts={contents} />
     </>
   )
