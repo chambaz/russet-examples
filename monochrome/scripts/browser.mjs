@@ -15,6 +15,7 @@ try {
       await page.screenshot({ path: process.env.PREVIEW });
     await page.getByText("Read the photo essay").click();
     await page.waitForFunction(() => history.state?.page);
+    assert(await page.locator('nav[aria-label="Continue reading"] a').count() > 0);
     await page.getByText("Large type").click();
     await page.evaluate(() => { window.reader = true });
     await page.locator("figure button").first().click();
