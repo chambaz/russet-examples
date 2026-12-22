@@ -2878,9 +2878,9 @@ dependencies = [
 
 [[package]]
 name = "russet"
-version = "0.2.0"
+version = "0.3.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "b97f970780d324cdafdde6f400f831a023753c788daad3bf064c1783caaa7d4f"
+checksum = "8c4e3148a14f6ece5a90ddc260348db7864461e7a03f45e6b5271272cd9c7149"
 dependencies = [
  "async-trait",
  "axum",
