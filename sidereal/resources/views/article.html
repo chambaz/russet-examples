@@ -11,6 +11,10 @@
 {% endif %}
 {% if page.toc|length>1 %}<nav aria-label="In this article">{% for heading in page.toc %}<a href="#{{ heading.id }}">{{ heading.title }}</a>{% endfor %}</nav>{% endif %}
 {{ content }}
+<nav aria-label="More from {{ collection }}">
+{% if page.previous %}<a rel="prev" href="{{ page.previous.permalink }}">← {{ page.previous.title }}</a>{% endif %}
+{% if page.next %}<a rel="next" href="{{ page.next.permalink }}">{{ page.next.title }} →</a>{% endif %}
+</nav>
 {% if page.terms.tags is defined %}<nav>{% for tag in page.terms.tags %}<a href="{{ tag.permalink }}">#{{ tag.name }}</a>{% endfor %}</nav>{% endif %}
 </article>
 {% endblock %}
