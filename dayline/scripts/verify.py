@@ -73,6 +73,10 @@ def check_timetable(prefix):
 
 def inspect(prefix=""):
     assert f'data-base-path="{prefix}/"' in (site / "index.html").read_text()
+    midtown = (site / "guides/midtown/index.html").read_text()
+    assert "flatiron.md" not in midtown
+    assert f'href="{prefix}/guides/flatiron/"' in midtown
+    assert 'aria-label="More city guides"' in midtown
     guide = (site / "handbook/data/downloads/index.html").read_text()
     assert '<pre tabindex="0"><code class="language-python">def seconds(' in guide
     pages = json.loads((site / ".russet-manifest.json").read_text())["pages"]
