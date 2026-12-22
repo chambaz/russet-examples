@@ -1,0 +1,94 @@
+name: Verify Russet 0.3 upgrade before review
+on:
+  push:
+    branches:
+      - agent/upgrade-examples-russet-0.3
+permissions:
+  contents: read
+jobs:
+  prepare:
+    if: "!contains(github.event.head_commit.message, '[locks updated]')"
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Resolve published 0.3 packages using registry metadata
+        shell: bash
+        run: |
+          set -euo pipefail
+          for app in dayline sidereal monochrome mise; do
+            (cd "$app" && cargo update -p russet --precise 0.3.0 && npm install --package-lock-only --ignore-scripts --no-audit --no-fund)
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: upgrade-locks
+          path: |
+            dayline/Cargo.lock
+            dayline/package-lock.json
+            sidereal/Cargo.lock
+            sidereal/package-lock.json
+            monochrome/Cargo.lock
+            monochrome/package-lock.json
+            mise/Cargo.lock
+            mise/package-lock.json
+  verify:
+    needs: prepare
+    strategy:
+      fail-fast: false
+      matrix:
+        app: [dayline, sidereal, monochrome, mise]
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: ${{ matrix.app }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: upgrade-locks
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: ${{ matrix.app }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: cargo fmt --check
+      - run: cargo clippy --locked --all-targets -- -D warnings
+      - run: cargo test --locked
+      - run: npm ci
+      - if: matrix.app == 'mise'
+        run: |
+          docker run -d --name kitchen -e POSTGRES_PASSWORD=test -p 127.0.0.1:5432:5432 postgres:17
+          timeout 60 bash -c 'until docker exec kitchen pg_isready -U postgres; do sleep 1; done'
+          echo 'TEST_DATABASE_URL=postgres://postgres:test@127.0.0.1:5432/postgres' >> "$GITHUB_ENV"
+      - run: CHROMIUM_PATH="$(command -v google-chrome)" npm test -- --stress
+  finalize:
+    needs: verify
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - uses: actions/download-artifact@v4
+        with:
+          name: upgrade-locks
+      - name: Commit only tested lockfiles
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- */Cargo.lock */package-lock.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Lock Russet 0.3.0 packages for all demos [locks updated]"
+            git push origin HEAD:refs/heads/agent/upgrade-examples-russet-0.3
+          fi
