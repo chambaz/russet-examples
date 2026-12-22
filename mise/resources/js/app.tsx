@@ -4,11 +4,11 @@ import { createContext, useContext, useState } from 'react'
 
 type Details = { photo: string; style: string; minutes: number; ingredients: string[] }
 type RecipeLink = { title: string; href: string }
+type Neighbor = { title: string; permalink: string }
 type Card = RecipeLink & Details & { description: string }
 type RecipeProps = {
-  page: { title: string; slug: string; data: Details }
+  page: { title: string; slug: string; data: Details; next: Neighbor | null }
   content: string
-  other: RecipeLink | null
 }
 
 const Servings = createContext<[string, (size: string) => void] | null>(null)
@@ -80,7 +80,7 @@ function Recipes({ cards }: { cards: Card[] }) {
   )
 }
 
-function Recipe({ page, content, other }: RecipeProps) {
+function Recipe({ page, content }: RecipeProps) {
   const path = usePath()
   const servings = useContext(Servings)
   if (!servings) throw new Error('Recipe requires the cookbook layout')
@@ -127,10 +127,10 @@ function Recipe({ page, content, other }: RecipeProps) {
       <button id="print" onClick={() => window.print()}>
         Print
       </button>
-      {other && (
+      {page.next && (
         <p>
-          <Link rel="next" href={path(other.href)}>
-            Try {other.title} →
+          <Link rel="next" href={path(page.next.permalink)}>
+            Try {page.next.title} →
           </Link>
         </p>
       )}
