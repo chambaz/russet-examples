@@ -57,6 +57,7 @@ with tempfile.TemporaryDirectory() as tmp:
     assert not (site/"kitchen").exists()
     assert not (site/"_russet/inertia/kitchen").exists()
     assert len(list((site/"_russet/inertia").rglob("*.json"))) == 5
+    assert "/recipes/salad/" in (site/"recipes/pesto/index.html").read_text()
     report=json.loads(sp.check_output([binary,"russet:check","--seo","--json"]))
     assert not report["broken_links"] and not report["seo_warnings"]
     proc=start()
