@@ -25,9 +25,14 @@ Mise serves its public files alongside the private Laravel kitchen.
 <a href="monochrome/resources/js/"><img src="monochrome/journey.jpg" width="49%" alt="Where the mountain ends, a photo essay with a reading control"></a>
 <a href="mise/resources/js/"><img src="mise/preview.jpg" width="49%" alt="Mise recipe search"></a>
 
-## Russet 0.3 authoring
+## Where to find a feature
 
-The examples exercise source-aware Markdown links, aliases and adjacent-entry navigation alongside direct Laravel route export and static Inertia navigation. Mise keeps its authenticated, database-backed kitchen out of the public build.
+| Example | Laravel routes | Markdown and navigation | Draft template |
+| --- | --- | --- | --- |
+| Dayline | [Timetables](dayline/src/network.rs) | [Links between source files](dayline/content/guides/midtown.md) and [previous and next walks](dayline/resources/views/guide.html) | [City guide](dayline/resources/stubs/russet/guides.md) |
+| Sidereal | [Star catalog](sidereal/src/catalog.rs) | [Redirect an old URL](sidereal/content/guides/basics/first-night.md) and [browse articles](sidereal/resources/views/article.html) | [Journal entry](sidereal/resources/stubs/russet/journal.md) |
+| Monochrome | [Look up an essay by permalink](monochrome/src/lib.rs) | [Read adjacent stories with Inertia](monochrome/resources/js/app.tsx) | [Photo essay](monochrome/resources/stubs/russet/issue.md) |
+| Mise | [Separate public recipes from private routes](mise/src/lib.rs) | [Keep servings when opening the next recipe](mise/resources/js/app.tsx) | [Recipe](mise/resources/stubs/russet/recipes.md) |
 
 ## Run an example
 
@@ -43,6 +48,18 @@ cargo run --release --locked -- russet:serve --port 8080
 ```
 
 Open <http://127.0.0.1:8080/>. To publish, set `APP_URL` in `.env`, rebuild and serve `_site/` at that URL. Each app supports a path prefix.
+
+## Write and inspect content
+
+Each app README includes a `russet:make` example. Edit the generated Markdown and set `draft: false` when it is ready. Run these commands from the app directory to build drafts, list export targets and measure build phases:
+
+```sh
+npm run render -- cargo run --release --locked -- russet:build --drafts
+npm run render -- cargo run --release --locked -- russet:list --drafts --json
+npm run render -- cargo run --release --locked -- russet:build --timings
+```
+
+For an editor agent, install the optional [Russet skill](https://github.com/chambaz/russet) with `npx skills add chambaz/russet`.
 
 ## Verify the examples
 
@@ -71,3 +88,8 @@ done
 ```
 
 For Playwright’s bundled Chromium, omit `CHROMIUM_PATH` and run `npx playwright install chromium` after `npm ci`. The suites build in temporary directories. See each example’s README for its data sources and checks.
+
+## Contributing and license
+
+See [Contributing](CONTRIBUTING.md) and [Reporting security issues](SECURITY.md).
+The code and original documentation use the [MIT license](LICENSE). Third-party data, photographs and adaptations retain their own terms. See the credits for [Dayline](dayline/#sources), [Sidereal](sidereal/#sources), [Monochrome](monochrome/#source) and [Mise](mise/#verify).

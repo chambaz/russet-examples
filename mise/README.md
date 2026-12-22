@@ -25,6 +25,11 @@ cargo run --locked --release -- serve-kitchen
 
 Use the exact `APP_URL` in the browser. The full application runs at the origin root. The static export also supports a path prefix. The Docker command creates a disposable development database. Use persistent PostgreSQL for a deployment. The server applies `src/schema.sql` before it starts listening. Back up the database with `pg_dump -Fc` before upgrades and test `pg_restore` in an empty database.
 
+## Write a recipe
+
+Run `cargo run --release --locked -- russet:make recipes "Lemon pasta"`.
+Replace the sample ingredients, photo and steps from the [recipe stub](resources/stubs/russet/recipes.md). The [recipe view](resources/js/app.tsx) uses `page.next` to keep the serving count as you browse. The last recipe has no next link. The [route configuration](src/lib.rs) keeps the kitchen private.
+
 ## Publication boundary
 
 Only `/`, `/404.html` and the recipe collection are selected for export. Russet validates links except the explicit `/kitchen/` destination. Laravel Rust serves the kitchen and its same-origin JSON endpoint. The private pages reuse the public layout. The server resolves PostgreSQL at runtime. A public build needs no database or access keys.

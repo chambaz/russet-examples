@@ -31,6 +31,11 @@ for a server that mounts the contents of `_site/` at `/field/`.
 Use `npm run render -- cargo run --release --locked -- russet:build --drafts` and `russet:serve --drafts` for a separate
 `_site-drafts/` preview. Run `russet:list` to see where each target came from.
 
+## Write a journal entry
+
+Run `cargo run --release --locked -- russet:make journal "Morning sky"`.
+The [stub](resources/stubs/russet/journal.md) supplies a known author and a cover for the [typed journal entry](src/publishing.rs). Replace the sample values before publishing. The [article template](resources/views/article.html) links to adjacent entries. To preserve an old URL, add `aliases` as in [Your first night outside](content/guides/basics/first-night.md).
+
 ## What the build exercises
 
 - `src/lib.rs` registers static pages, redirects, a custom 404, JSON, robots.txt

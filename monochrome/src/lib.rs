@@ -79,12 +79,13 @@ impl laravel::inertia::Middleware for PublicPages {
             plates.sort();
             return Ok(laravel::inertia::props! { plates => plates });
         }
-        let Some(slug) = request.path().strip_prefix("/issue/") else {
+        if !request.path().starts_with("/issue/") {
             return Ok(laravel::inertia::Props::new());
-        };
+        }
         let repo = laravel::resolve::<russet::ContentRepository>().await?;
         let mut credits = serde_json::Map::new();
-        if let Some(story) = repo.find("issue", slug.trim_end_matches('/'))
+        let permalink = format!("{}/", request.path().trim_end_matches('/'));
+        if let Some(story) = repo.by_permalink(&permalink)
             && let Some(data) = story.data::<russet::Metadata>()
             && let Some(plates) = data.get("plates").and_then(|v| v.as_array())
         {

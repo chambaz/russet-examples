@@ -47,7 +47,9 @@ with tempfile.TemporaryDirectory() as tmp:
     report = json.loads(sp.check_output([binary,"russet:check","--seo","--json"]))
     assert not report["seo_warnings"] and not report["broken_links"]
     assert not any(b"Unpublished proof" in p.read_bytes() for p in Path("_site").rglob("*") if p.is_file())
+    sp.run([binary, "russet:make", "issue", "First study"], check=True)
     build("--drafts")
+    assert Path("_site-drafts/issue/first-study/index.html").exists()
     assert Path("_site-drafts/issue/next/index.html").exists()
     broken = Path("content/issue/broken.md")
     broken.write_text("---\ntitle: Broken\nkind: Test\nby: Desk\nplates: []\n---\n[bad](/unknown/)")

@@ -28,6 +28,11 @@ Use [Stations](http://127.0.0.1:8080/stations/) to browse without JavaScript. Ev
 
 Set `APP_URL` before publishing. For example, `https://example.org/nyc` mounts the contents of `_site/` at `/nyc/`. Use `npm run render -- cargo run --release --locked -- russet:build --drafts` and `russet:serve --drafts` for a separate preview.
 
+## Write a walk
+
+Run `cargo run --release --locked -- russet:make guides "Evening walk"`.
+The [stub](resources/stubs/russet/guides.md) supplies the fields required by [Walk](src/publishing.rs). Change the station and its link together. Link to a nearby guide by filename, as in [Midtown](content/guides/midtown.md). Russet resolves its published URL. The [guide template](resources/views/guide.html) adds the adjacent walks in collection order.
+
 ## How the site fits together
 
 - `src/network.rs` loads `timetable.json` into the Laravel container. Each train contributes one ride for every ordered pair of stops it visits. The timetable uses the departure at the first stop and the arrival at the second, so it accounts for dwell time.

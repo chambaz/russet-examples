@@ -87,7 +87,10 @@ def inspect(folder, prefix="", drafts=False):
     assert f'data-base-path="{prefix}/"' in read("index.html")
     assert (folder / "first-night/index.html").exists()
     assert prefix + "/guides/basics/first-night/" in read("first-night/index.html")
-    assert 'aria-label="More from guides"' in read("guides/basics/first-night/index.html")
+    winter = read("journal/winter/index.html")
+    assert f'rel="next" href="{prefix}/journal/lunar-shadow/"' in winter
+    if not drafts:
+        assert 'rel="prev"' not in winter
     guide = read("guides/charts/coordinates/index.html")
     assert '<pre tabindex="0"><code class="language-python">def transit_altitude(' in guide
     assert prefix + "/journal/lunar-shadow/media/terminator.jpg" in read("journal/lunar-shadow/index.html")
@@ -149,8 +152,9 @@ def verify(stress):
     report = json.loads(run("check", "--seo", "--json"))
     assert not report["seo_warnings"], report["seo_warnings"]
     assert report["targets"] == json.loads((site / "inventory.json").read_text())["targets"]
-    listing = run("list")
-    assert "/download/Ori.csv" in listing and "/stars/32349/" in listing
+    listing = json.loads(run("list", "--json"))
+    paths = {target["canonical_path"] for target in listing}
+    assert {"/download/Ori.csv", "/stars/32349/", "/first-night/"} <= paths
     assert digest(site) == baseline
     run("build", "--drafts")
     preview = Path("_site-drafts")
@@ -158,9 +162,11 @@ def verify(stress):
     # Cross the next pagination boundary without changing public metadata.
     draft = Path("content/journal/draft.md").read_text()
     scheduled = draft.replace("draft: true", "").replace("2026-12-12", "2099-12-12")
-    for i in range(3):
+    run("make", "journal", "Morning sky")
+    for i in range(2):
         Path(f"content/journal/future-{i}.md").write_text(scheduled)
     run("build", "--drafts")
+    assert "noindex" in (preview / "journal/morning-sky/index.html").read_text()
     assert "noindex" in (preview / "journal/page/4/index.html").read_text()
     assert not (preview / "tags/unpublished").exists()
     for file in ("search.json", "sitemap.xml", "atom.xml", "rss.xml"):
