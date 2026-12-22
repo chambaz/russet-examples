@@ -16,3 +16,5 @@ Use the [Times Square stop for the 1, 2 or 3](/stations/127/). On 42nd Street, w
 Take the path along the south side of the park. Turn up Fifth Avenue to find the two marble lions on the library steps. Patience stands to the south and Fortitude to the north.
 
 For a ride into Queens, walk north to the [5 Avenue stop](/stations/724/) on the 7.
+
+For another approach to the city's street grid, follow [the point of Broadway](flatiron.md).

@@ -25,9 +25,13 @@ Mise serves its public files alongside the private Laravel kitchen.
 <a href="monochrome/resources/js/"><img src="monochrome/journey.jpg" width="49%" alt="Where the mountain ends, a photo essay with a reading control"></a>
 <a href="mise/resources/js/"><img src="mise/preview.jpg" width="49%" alt="Mise recipe search"></a>
 
+## Russet 0.3 authoring
+
+The examples exercise source-aware Markdown links, aliases and adjacent-entry navigation alongside direct Laravel route export and static Inertia navigation. Mise keeps its authenticated, database-backed kitchen out of the public build.
+
 ## Run an example
 
-Use Rust 1.99 or later, Node 24 and npm 11. The apps pin `russet` and `russet-inertia` to `0.2.0`. They enable only the `images` and `inertia` Cargo features. For [Monochrome](monochrome/), first run `python3 scripts/archive.py` in the app directory.
+Use Rust 1.99 or later, Node 24 and npm 11. The apps pin `russet` and `russet-inertia` to `0.3.0`. They enable only the `images` and `inertia` Cargo features. For [Monochrome](monochrome/), first run `python3 scripts/archive.py` in the app directory.
 
 ```sh
 git clone https://github.com/chambaz/russet-examples.git
